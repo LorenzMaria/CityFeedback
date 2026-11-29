@@ -1,6 +1,6 @@
 # Übung 5: Architekturoptimierung
-## 1. Metriken
-### Analyse ohne PlugIn
+# 1. Metriken
+## Analyse ohne PlugIn
 Zunächst haben wir ohne die Verwendung zusätzlicher PlugIns eigenständig eine Analyse des Projekts durchgeführt und die Anzahl der Packages, Klassen, Methoden/Konstruktoren und Parameter untersucht. 
 
 #### main:
@@ -76,7 +76,7 @@ Zunächst haben wir ohne die Verwendung zusätzlicher PlugIns eigenständig eine
 
 Bei der Untersuchung der Methodenanzahl und Parameteranzahl konnten keine auffälligen Methoden festgestellt werden. Die Methoden besitzen überwiegend wenige Parameter und sind übersichtlich aufgebaut. Bei der Betrachtung der Code-Struktur konnten keine besonders komplexen oder stark verschachtelten Methoden identifiziert werden.
 
-### Auswertung durch PlugIn
+## Auswertung durch PlugIn
 Für die Untersuchung der Codequalität wurde das IntelliJ-PlugIn "MetricsReloaded" verwendet. Es wurde das Profil "Complexity" eingesetzt. Ergänzend wurde für die Analyse SonarQube angewendet.
 
 CogC (Cognitive Complexity): Verständlichkeit der Methode
@@ -139,7 +139,7 @@ Die durchschnittlichen Werte sind insgesamt sehr niedrig und deuten auf übersic
 Die zwei Record-Klassen „Fachamt“ und „StatusHistorie“ wurden bei der Metriktabelle nicht erfasst, wodurch die jeweiligen automatisch generierten Konstruktoren nicht berücksichtigt werden. 
 
 
-#### Die folgende Tabelle zeigt die Komplexität der einzelnen Klassen.
+### Die folgende Tabelle zeigt die Komplexität der einzelnen Klassen.
 
 OCavg (Average Operation Complexity): Durchschnittliche Komplexität der Methoden einer Klasse
 OCmax (Maximum Operation Complexity): Maximale Methodenkomplexität innerhalb der Klasse
@@ -183,7 +183,7 @@ BeschwerdeAbschliessenTest				WMC:2
 Die enum-Klassen „BeschwerdeStatus“ und „Kategorie“ sowie die beiden record-Klassen „Fachamt“ und „StatusHistorie“ wurden in dieser Tabelle nicht berücksichtigt und zeigen den Wert „0“.
 
 
-#### Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
+### Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
 
 v(G)avg: Durchschnittliche zyklomatische Komplexität der Methoden im Package
 v(G)tot: Summe der zyklomatischen Komplexität aller Methoden im Package
@@ -220,7 +220,7 @@ Für die Anwendungslogik ergibt sich dadurch der Wert „5“ für die v(G)tot.
 Insgesamt zeigt die Analyse eine gleichmäßige Verteilung der Komplexität. 
 
 
-#### Diese Tabelle veranschaulicht die zyklomatische Komplexität des gesamten Projekts auf Modulebene.
+### Diese Tabelle veranschaulicht die zyklomatische Komplexität des gesamten Projekts auf Modulebene.
 Hier kann der Anwendungscode (main) mit dem Testcode (test) verglichen werden. 
 
 | module | v(G)avg | v(G)tot |
@@ -233,7 +233,7 @@ Hier kann der Anwendungscode (main) mit dem Testcode (test) verglichen werden.
 Der Anwendungscode besitzt eine etwas höhere durchschnittliche Komplexität als der Testcode und deutet auf etwas mehr Verzweigungen und verschiedene Ausführungspfade hin. Der Testcode ist etwas übersichtlicher aufgebaut als der Anwendungscode. Zudem zeigt das Ergebnis, dass der Anwendungscode den größeren Anteil an der Gesamtkomplexität des Projekts ausmacht. 
 
 
-#### Die folgende Tabelle zeigt die gesamte zyklomatische Komplexität des Projekts.
+### Die folgende Tabelle zeigt die gesamte zyklomatische Komplexität des Projekts.
 
 | project	| v(G)avg | v(G)tot |
 |---|---|---|
@@ -243,7 +243,7 @@ Der Durchschnittswert „1,08“ zeigt, dass die meisten Methoden nur einen Ausf
 
 Die bisherigen Ergebnisse zeigen wiederholend, dass die Klasse „Beschwerde aufgrund ihrer vergleichsweise hohen Gesamtkomplexität genauer untersucht werden kann. 
 
-### Auswertung von SonarQube
+## Auswertung von SonarQube
 Die Auswertung zeigt, das das Projekt bestimmte Qualitätsanforderungen erfüllt und wurde ingesamt mit „Passed“ bewertet. 
 
 ![Gesamtübersicht von SonarQube](img/SonarQube_1.PNG)
@@ -254,7 +254,7 @@ Die Auswertung zeigt, das das Projekt bestimmte Qualitätsanforderungen erfüllt
 Interpretation:
 Es gibt wenige Sicherheitsprobleme und die Security-Hotspots sollten zu mindestens 80% überprüft sein. Die Reliability zeigt, dass es möglichst keine Bugs gibt, die zu Fehlverhalten oder Abstürzen führen können. Die Maintainablity ist ebenfalls sehr gering. Der Wert bei Duplications liegt bei unter 3 % und spricht für ein wenig redundanten Code. Es handelt sich mit 143 Lines of Code außerdem um ein kleines Projekt unter 1000 Lines of Code. Die Testabdeckung des Codes beträgt weniger als 30 % und bedeutet, dass ein großer Teil des Codes nicht durch die automatisierten Test abgedeckt ist. Damit stellt die Testabdeckung eine Schwachstelle da, wo Verbesserungsbedarf besteht.
 
-### LLM-Einsatz für mögliche Optimierung
+## LLM-Einsatz für mögliche Optimierung
 Als Erstes fällt auf, dass die Klasse "Beschwerde" mehrere Aufgaben gleichzeitig übernimmt:
 - Verwaltung der Beschwerdedaten. 
 - Verwaltung des aktuellen Beschwerdestatus.
