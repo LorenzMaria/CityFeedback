@@ -139,7 +139,7 @@ Die durchschnittlichen Werte sind insgesamt sehr niedrig und deuten auf übersic
 Die zwei Record-Klassen „Fachamt“ und „StatusHistorie“ wurden bei der Metriktabelle nicht erfasst, wodurch die jeweiligen automatisch generierten Konstruktoren nicht berücksichtigt werden. 
 
 
-Die folgende Tabelle zeigt die Komplexität der einzelnen Klassen.
+#### Die folgende Tabelle zeigt die Komplexität der einzelnen Klassen.
 
 OCavg (Average Operation Complexity): Durchschnittliche Komplexität der Methoden einer Klasse
 OCmax (Maximum Operation Complexity): Maximale Methodenkomplexität innerhalb der Klasse
@@ -183,7 +183,7 @@ BeschwerdeAbschliessenTest				WMC:2
 Die enum-Klassen „BeschwerdeStatus“ und „Kategorie“ sowie die beiden record-Klassen „Fachamt“ und „StatusHistorie“ wurden in dieser Tabelle nicht berücksichtigt und zeigen den Wert „0“.
 
 
-Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
+#### Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
 
 v(G)avg: Durchschnittliche zyklomatische Komplexität der Methoden im Package
 v(G)tot: Summe der zyklomatischen Komplexität aller Methoden im Package
@@ -220,7 +220,8 @@ Für die Anwendungslogik ergibt sich dadurch der Wert „5“ für die v(G)tot.
 Insgesamt zeigt die Analyse eine gleichmäßige Verteilung der Komplexität. 
 
 
-Diese Tabelle veranschaulicht die zyklomatische Komplexität des gesamten Projekts auf Modulebene. Hier kann der Anwendungscode (main) mit dem Testcode (test) verglichen werden. 
+#### Diese Tabelle veranschaulicht die zyklomatische Komplexität des gesamten Projekts auf Modulebene.
+Hier kann der Anwendungscode (main) mit dem Testcode (test) verglichen werden. 
 
 | module | v(G)avg | v(G)tot |
 |---|---|---|
@@ -232,7 +233,7 @@ Diese Tabelle veranschaulicht die zyklomatische Komplexität des gesamten Projek
 Der Anwendungscode besitzt eine etwas höhere durchschnittliche Komplexität als der Testcode und deutet auf etwas mehr Verzweigungen und verschiedene Ausführungspfade hin. Der Testcode ist etwas übersichtlicher aufgebaut als der Anwendungscode. Zudem zeigt das Ergebnis, dass der Anwendungscode den größeren Anteil an der Gesamtkomplexität des Projekts ausmacht. 
 
 
-Die folgende Tabelle zeigt die gesamte zyklomatische Komplexität des Projekts.
+#### Die folgende Tabelle zeigt die gesamte zyklomatische Komplexität des Projekts.
 
 | project	| v(G)avg | v(G)tot |
 |---|---|---|
