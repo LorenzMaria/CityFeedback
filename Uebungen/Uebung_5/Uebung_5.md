@@ -2,15 +2,15 @@
 # 1. Metriken
 ## Analyse ohne PlugIn
 Zunächst haben wir ohne die Verwendung zusätzlicher PlugIns eigenständig eine Analyse des Projekts durchgeführt und die Anzahl der Packages, Klassen, Methoden/Konstruktoren und Parameter untersucht. 
-[Siehe Tabelle - main.](Tabellen.md#tabelle-main)
-[Siehe Tabelle - test.](Tabellen.md#tabelle-test)
+[Siehe Tabelle - main.](Tabellen/tabellen.md#tabelle-main)
+[Siehe Tabelle - test.](Tabellen/Tabellen.md#tabelle-test)
 
 Bei der Untersuchung der Methodenanzahl und Parameteranzahl konnten keine auffälligen Methoden festgestellt werden. Die Methoden besitzen überwiegend wenige Parameter und sind übersichtlich aufgebaut. Bei der Betrachtung der Code-Struktur konnten keine besonders komplexen oder stark verschachtelten Methoden identifiziert werden.
 
 ## Auswertung durch PlugIn
 Für die Untersuchung der Codequalität wurde das IntelliJ-PlugIn "MetricsReloaded" verwendet. Es wurde das Profil "Complexity" eingesetzt. Ergänzend wurde für die Analyse SonarQube angewendet.
 
-#### [Methoden-Metrik ](Tabellen.md#methoden-metrik)
+#### [Methoden-Metrik ](Tabellen/Tabellen.md#methoden-metrik)
 
 Die Tabelle zeigt die Komplexität der einzelnen Methoden. Insgesamt weist CityFeedback eine sehr geringe zyklomatische Komplexität (v(G)) auf. Die Werte liegen bei den Methoden zum Großteil bei „1“. Drei Methoden weisen den Wert „2“ auf.
 Die CogC ist nicht höher als „1“, was auf eine sehr gute Verständlichkeit der Methoden hinweist. Bis auf zwei Methoden zeigt der ev(G) den Wert „1“. Die Methoden besitzen eine gut strukturierte Kontrollstruktur. Die Designkomplexität ist ebenfalls gering und zeigt eine gute Programmstruktur.
@@ -26,7 +26,7 @@ Die durchschnittlichen Werte sind insgesamt sehr niedrig und deuten auf übersic
 Die zwei Record-Klassen „Fachamt“ und „StatusHistorie“ wurden bei der Metriktabelle nicht erfasst, wodurch die jeweiligen automatisch generierten Konstruktoren nicht berücksichtigt werden. 
 
 
-#### [Klassen-Metrik](Tabellen.md#klassen-metrik)
+#### [Klassen-Metrik](Tabellen/Tabellen.md#klassen-metrik)
 
 Die Tabelle zeigt die Komplexität der einzelnen Klassen.
 
@@ -45,7 +45,7 @@ BeschwerdeAbschliessenTest				WMC:2
 Die enum-Klassen „BeschwerdeStatus“ und „Kategorie“ sowie die beiden record-Klassen „Fachamt“ und „StatusHistorie“ wurden in dieser Tabelle nicht berücksichtigt und zeigen den Wert „0“.
 
 
-#### [Packages-Metrik](Tabellen.md#packages-metrik)
+#### [Packages-Metrik](Tabellen/Tabellen.md#packages-metrik)
 
 Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
 
