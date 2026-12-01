@@ -1,9 +1,8 @@
 # Übung 5: Architekturoptimierung
 # 1. Metriken
 ## Analyse ohne PlugIn
-Zunächst haben wir ohne die Verwendung zusätzlicher PlugIns eigenständig eine Analyse des Projekts durchgeführt und die Anzahl der Packages, Klassen, Methoden/Konstruktoren und Parameter untersucht. 
-[Siehe Tabelle - main.](Tabellen/tabellen.md#tabelle-main)
-[Siehe Tabelle - test.](Tabellen/Tabellen.md#tabelle-test)
+Zunächst haben wir ohne die Verwendung zusätzlicher PlugIns eigenständig eine Analyse des Projekts durchgeführt und die Anzahl der Packages, Klassen, Methoden/Konstruktoren und Parameter untersucht. [Siehe main](Tabellen/Tabellen.md#main). [Siehe  test](Tabellen/Tabellen.md#test).
+
 
 Bei der Untersuchung der Methodenanzahl und Parameteranzahl konnten keine auffälligen Methoden festgestellt werden. Die Methoden besitzen überwiegend wenige Parameter und sind übersichtlich aufgebaut. Bei der Betrachtung der Code-Struktur konnten keine besonders komplexen oder stark verschachtelten Methoden identifiziert werden.
 
