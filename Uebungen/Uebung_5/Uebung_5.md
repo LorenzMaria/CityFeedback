@@ -10,14 +10,17 @@ Bei der Untersuchung der Methodenanzahl und Parameteranzahl konnten keine auffä
 ## Auswertung durch PlugIn
 Für die Untersuchung der Codequalität wurde das IntelliJ-PlugIn "MetricsReloaded" verwendet. Es wurde das Profil "Complexity" eingesetzt. Ergänzend wurde für die Analyse SonarQube angewendet.
 
-#### [Methoden-Metrik ](Tabellen/Tabellen.md#methoden-metrik)
+### [Methoden-Metrik ](Tabellen/Tabellen.md#methoden-metrik)
 
 Die Tabelle zeigt die Komplexität der einzelnen Methoden. Insgesamt weist CityFeedback eine sehr geringe zyklomatische Komplexität (v(G)) auf. Die Werte liegen bei den Methoden zum Großteil bei „1“. Drei Methoden weisen den Wert „2“ auf.
 Die CogC ist nicht höher als „1“, was auf eine sehr gute Verständlichkeit der Methoden hinweist. Bis auf zwei Methoden zeigt der ev(G) den Wert „1“. Die Methoden besitzen eine gut strukturierte Kontrollstruktur. Die Designkomplexität ist ebenfalls gering und zeigt eine gute Programmstruktur.
 
 Es fallen drei Methoden besonders auf:
+
 In Klasse "Beschwerde": `pruefeUebergang()` mit einem ev(G) und v(G) von „2“.
+
 In Klasse "Beschwerde": `weiterleiten()` weist bis auf CogC den Wert „2“ auf.
+
 In Klasse "Uebergangsregeln": `istErlaubt()` mit einem iv(G) und v(G) von „2“.
 
 Diese Methoden sind nicht problematisch. Nach genauer Betrachtung der Methoden, wird erkennbar, dass die zwei Methoden in der Klasse „Beschwerde“ eine if-Abfrage beinhalten. Die erhöhte Komplexität bei der Methode „istErlaubt()“ entsteht durch die Verwendung des UND-Operators. Dadurch ergeben sich zwei mögliche Ausführungspfade. Eine Optimierung der drei Methoden ist nicht notwendig, da die Implementierung bereits kompakt und gut verständlich ist.
@@ -26,7 +29,7 @@ Die durchschnittlichen Werte sind insgesamt sehr niedrig und deuten auf übersic
 Die zwei Record-Klassen „Fachamt“ und „StatusHistorie“ wurden bei der Metriktabelle nicht erfasst, wodurch die jeweiligen automatisch generierten Konstruktoren nicht berücksichtigt werden. 
 
 
-#### [Klassen-Metrik](Tabellen/Tabellen.md#klassen-metrik)
+### [Klassen-Metrik](Tabellen/Tabellen.md#klassen-metrik)
 
 Die Tabelle zeigt die Komplexität der einzelnen Klassen.
 
@@ -36,16 +39,20 @@ Allerdings liegt die durchschnittliche Methodenkomplexität bei bei etwa 1,15. D
 
 Weitere auffällige Klassen, die nur laut dem WMC-Wert genauer betrachtet werden können:
 
-BeschwerdeWeiterleitenTest				WMC:4
-Uebergangsregeln						WMC:4
-BeschwerdeTestFixtures					WMC:3
-StatusAenderungTest					    WMC:2
-BeschwerdeAbschliessenTest				WMC:2
+BeschwerdeWeiterleitenTest: WMC:4
+
+Uebergangsregeln: WMC:4
+
+BeschwerdeTestFixtures: WMC:3
+
+StatusAenderungTest: WMC:2
+
+BeschwerdeAbschliessenTest: WMC:2
 
 Die enum-Klassen „BeschwerdeStatus“ und „Kategorie“ sowie die beiden record-Klassen „Fachamt“ und „StatusHistorie“ wurden in dieser Tabelle nicht berücksichtigt und zeigen den Wert „0“.
 
 
-#### [Packages-Metrik](Tabellen/Tabellen.md#packages-metrik)
+### [Packages-Metrik](Tabellen/Tabellen.md#packages-metrik)
 
 Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
 
@@ -54,7 +61,9 @@ Das Package „beschwerdemanagement.domain“ wird hier nicht berücksichtigt, d
 Die durchschnittliche zyklomatische Komplexität ist in jedem Packages sehr gering und zeigt, dass die Methoden sehr einfach gebaut sind. Die v(G)tot-Werte zeigen jedoch auffällige Packages, die genauer betrachtet werden können:
 
 de.cityfeedback.beschwerdemangement.domain.model
+
 de.cityfeedback.beschwerdemangement.domain.event
+
 de.cityfeedback.beschwerdemangement.domain.valueObject
 
 Diese Packages weisen eine höhere zyklomatische Komplexität, welches auf mehrere unabhängige Ausführungspfade hinweisen kann. Besonders auffällig sind die Packages „model“ mit dem Wert „15“ und event“ mit dem Wert „14“. Bei dem Package „model“ ist vor allem wieder auf die Klasse „Beschwerde“ zurückzuführen, die die meisten Methoden besitzt. Das Package „event“ hat mehrere Klassen mit insgesamt viele Methoden und weist daher einen höheren Wert auf. Das Package „valueObject“ hat den höchsten v(G)avg-Wert. Da das Package „valueObjects“ zusammengefasst wurde, sollte für die Packages eine getrennte Analyse der Anwendungslogik und Testimplementierung durchgeführt werden. 
@@ -70,7 +79,7 @@ Der Testcode weist eine geringere Gesamtkomplexität auf. Die Testmethoden sind 
 Für die Anwendungslogik ergibt sich dadurch der Wert „5“ für die v(G)tot.
 Insgesamt zeigt die Analyse eine gleichmäßige Verteilung der Komplexität. 
 
-#### Vergleich main und test
+### Vergleich main und test
 
 Hier kann der Anwendungscode (main) mit dem Testcode (test) verglichen werden. 
 
