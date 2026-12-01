@@ -1,7 +1,7 @@
 # Aufgabe 5.1 - Tabellen
 
 ## Analyse ohne PlugIn
-### Tabelle - main
+### main
 
 | Package / Klasse | Typ | Konstruktoren | Methoden | Parameter |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@
 | ↳ | | | `erlaube()`| `von`,`nach` |
 | ↳ | | | `istErlaubt()`| `von`,`nach` |
 
-### Tabelle - test
+### test
 
 | Package / Klasse | Typ | Konstruktoren | Methoden | Parameter |
 |---|---|---|---|---|
