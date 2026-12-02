@@ -171,3 +171,22 @@ v(G)tot: Summe der zyklomatischen Komplexität aller Methoden im Package.
 | de.cityfeedback.beschwerdemanagement.domain.valueObjects	| 1.17	| 7.0|
 | Total		|| 39.0|
 | Average	| 1.08	| 7.8|
+
+### Vergleich main und test
+
+| module | v(G)avg | v(G)tot |
+|---|---|---|
+| CityFeedback.main | 1.16 | 22.0 |
+| CityFeedback.test | 1.0 | 17.0 |
+| Total | | 39.0 |
+| Average | 1.08 | 19.5 |
+
+| project | v(G)avg | v(G)tot |
+|---|---|---|
+| project | 1.08 | 39.0 |
+
+### Package-Metrik für test
+
+| package | v(G)avg | v(G)tot |
+|---|---|---|
+| de.cityfeedback.beschwerdemanagement.domain.valueObjects | 1.0 | 2.0 |
