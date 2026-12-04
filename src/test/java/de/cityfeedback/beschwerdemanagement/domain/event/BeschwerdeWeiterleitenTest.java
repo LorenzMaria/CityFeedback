@@ -37,6 +37,9 @@ void sollteBeschwerdeAnFachamtWeiterleiten() {
 
         // Assert: Statuswechsel ANGENOMMEN -> WEITERGELEITET
         assertThat(beschwerde.getStatus()).isEqualTo(BeschwerdeStatus.WEITERGELEITET);
+
+        // Assert: Beschwerde merkt sich die ID des zuständigen Fachamts
+        assertThat(beschwerde.getZustaendigesFachamt()).contains(fachamt.getId());
     }
 
 
@@ -56,6 +59,7 @@ void sollteBeschwerdeAnFachamtWeiterleiten() {
         // Der Status darf sich bei einer abgelehnten Operation nicht ändern
         assertThat(beschwerde.getStatus())
                 .isEqualTo(BeschwerdeStatus.EINGEREICHT);
+        assertThat(beschwerde.getZustaendigesFachamt()).isEmpty();
     }
 
 // Negativtest (Invariante): nur an ein Fachamt mit passender Kategorie weiterleiten
@@ -83,6 +87,7 @@ void sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten() {
 
         assertThat(beschwerde.getStatus())
             .isEqualTo(BeschwerdeStatus.ANGENOMMEN);
+        assertThat(beschwerde.getZustaendigesFachamt()).isEmpty();
 }
 
 // Negativtest (Reihenfolge): Bearbeitung erst nach der Weiterleitung

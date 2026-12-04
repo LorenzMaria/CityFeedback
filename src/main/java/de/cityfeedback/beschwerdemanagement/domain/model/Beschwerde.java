@@ -10,9 +10,11 @@ import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.Beschwerd
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.StatusHistorie;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Uebergangsregeln;
@@ -30,6 +32,8 @@ public class Beschwerde {
     private final Kategorie kategorie;
     private BeschwerdeStatus status;
     private final List<StatusHistorie> statusHistorie;
+    // Nur die ID, weil Fachamt eine eigene Entität ist und nicht Teil dieses Aggregats
+    private FachamtId zustaendigesFachamt;
 
     private Beschwerde(String beschreibung, Kategorie kategorie) {
         this.beschreibung = beschreibung;
@@ -58,6 +62,7 @@ public class Beschwerde {
                 "Fachamt " + fachamt.getName() + " ist nicht zustaendig fuer Kategorie " + kategorie);
         }
         wechsleStatus(WEITERGELEITET);
+        zustaendigesFachamt = fachamt.getId();
     }
 
     public void bearbeitungBeginnen() {
@@ -78,6 +83,11 @@ public class Beschwerde {
 
     public BeschwerdeStatus getStatus() {
         return status;
+    }
+
+    // Leer, solange die Beschwerde noch nicht weitergeleitet wurde
+    public Optional<FachamtId> getZustaendigesFachamt() {
+        return Optional.ofNullable(zustaendigesFachamt);
     }
 
     public List<StatusHistorie> getStatusHistorie() {
