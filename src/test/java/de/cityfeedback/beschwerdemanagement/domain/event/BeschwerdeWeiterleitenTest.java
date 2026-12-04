@@ -4,9 +4,12 @@ import de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwer
 import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
 import de.cityfeedback.beschwerdemanagement.domain.model.Fachamt;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.Set;
 
 import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.neueBeschwerde;
 import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.zustaendigesFachamt;
@@ -69,8 +72,9 @@ void sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten() {
         beschwerde.annehmen();
 
         Fachamt fachamt = new Fachamt(
+            FachamtId.neu(),
             "Gesundheitsamt",
-            Kategorie.GESUNDHEIT
+            Set.of(Kategorie.GESUNDHEIT)
         );
 
         // Act & Assert: Kategorie der Beschwerde (INFRASTRUKTUR) passt nicht zum Fachamt (GESUNDHEIT)

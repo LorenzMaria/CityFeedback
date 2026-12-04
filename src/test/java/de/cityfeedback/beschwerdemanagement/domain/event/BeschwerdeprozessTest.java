@@ -3,10 +3,13 @@ package de.cityfeedback.beschwerdemanagement.domain.event;
 import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
 import de.cityfeedback.beschwerdemanagement.domain.model.Fachamt;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.StatusHistorie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -22,8 +25,9 @@ void vollstaendigenBeschwerdeprozessDurchlaufen() {
     );
 
     Fachamt fachamt = new Fachamt(
+        FachamtId.neu(),
         "Tiefbauamt",
-        Kategorie.INFRASTRUKTUR
+        Set.of(Kategorie.INFRASTRUKTUR)
     );
 
     // Act

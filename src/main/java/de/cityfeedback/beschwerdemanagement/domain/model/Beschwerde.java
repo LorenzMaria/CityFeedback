@@ -53,9 +53,9 @@ public class Beschwerde {
 
     public void weiterleiten(Fachamt fachamt) {
         pruefeUebergang(WEITERGELEITET);
-        if (fachamt.kategorie() != kategorie) {
+        if (!fachamt.istZustaendigFuer(kategorie)) {
             throw new IllegalArgumentException(
-                "Fachamt " + fachamt.name() + " ist nicht zustaendig fuer Kategorie " + kategorie);
+                "Fachamt " + fachamt.getName() + " ist nicht zustaendig fuer Kategorie " + kategorie);
         }
         wechsleStatus(WEITERGELEITET);
     }
