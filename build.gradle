@@ -25,6 +25,40 @@ repositories {
     mavenCentral()
 }
 
+def frontendDir = layout.projectDirectory.dir('frontend')
+def frontendResourcesDir = layout.buildDirectory.dir('generated/frontend')
+def frontendBuildDir = layout.buildDirectory.dir('generated/frontend/static')
+
+sourceSets {
+    main {
+        resources {
+            srcDir frontendResourcesDir
+        }
+    }
+}
+
+tasks.register('frontendNpmCi', Exec) {
+    workingDir frontendDir
+    commandLine 'npm', 'ci'
+}
+
+tasks.register('frontendBuild', Exec) {
+    dependsOn tasks.named('frontendNpmCi')
+    workingDir frontendDir
+    commandLine 'npm', 'run', 'build'
+
+    inputs.dir(frontendDir.dir('src'))
+    inputs.file(frontendDir.file('index.html'))
+    inputs.file(frontendDir.file('package.json'))
+    inputs.file(frontendDir.file('package-lock.json'))
+    inputs.file(frontendDir.file('vite.config.js'))
+    outputs.dir(frontendBuildDir)
+}
+
+tasks.named('processResources') {
+    dependsOn tasks.named('frontendBuild')
+}
+
 configurations {
     mockitoAgent
 }
