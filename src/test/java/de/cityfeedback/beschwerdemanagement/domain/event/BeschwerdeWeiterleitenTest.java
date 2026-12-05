@@ -4,9 +4,12 @@ import de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwer
 import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
 import de.cityfeedback.beschwerdemanagement.domain.model.Fachamt;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.Set;
 
 import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.neueBeschwerde;
 import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.zustaendigesFachamt;
@@ -34,6 +37,9 @@ void sollteBeschwerdeAnFachamtWeiterleiten() {
 
         // Assert: Statuswechsel ANGENOMMEN -> WEITERGELEITET
         assertThat(beschwerde.getStatus()).isEqualTo(BeschwerdeStatus.WEITERGELEITET);
+
+        // Assert: Beschwerde merkt sich die ID des zuständigen Fachamts
+        assertThat(beschwerde.getZustaendigesFachamt()).contains(fachamt.getId());
     }
 
 
@@ -53,6 +59,7 @@ void sollteBeschwerdeAnFachamtWeiterleiten() {
         // Der Status darf sich bei einer abgelehnten Operation nicht ändern
         assertThat(beschwerde.getStatus())
                 .isEqualTo(BeschwerdeStatus.EINGEREICHT);
+        assertThat(beschwerde.getZustaendigesFachamt()).isEmpty();
     }
 
 // Negativtest (Invariante): nur an ein Fachamt mit passender Kategorie weiterleiten
@@ -69,8 +76,9 @@ void sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten() {
         beschwerde.annehmen();
 
         Fachamt fachamt = new Fachamt(
+            FachamtId.neu(),
             "Gesundheitsamt",
-            Kategorie.GESUNDHEIT
+            Set.of(Kategorie.GESUNDHEIT)
         );
 
         // Act & Assert: Kategorie der Beschwerde (INFRASTRUKTUR) passt nicht zum Fachamt (GESUNDHEIT)
@@ -79,6 +87,7 @@ void sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten() {
 
         assertThat(beschwerde.getStatus())
             .isEqualTo(BeschwerdeStatus.ANGENOMMEN);
+        assertThat(beschwerde.getZustaendigesFachamt()).isEmpty();
 }
 
 // Negativtest (Reihenfolge): Bearbeitung erst nach der Weiterleitung
