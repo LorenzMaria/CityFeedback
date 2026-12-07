@@ -1,10 +1,10 @@
-package de.cityfeedback.beschwerdemanagement.domain.valueObjects;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects;
 
-import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.neueBeschwerde;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.neueBeschwerde;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 

@@ -1,18 +1,18 @@
-package de.cityfeedback.beschwerdemanagement.domain.event;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.events;
 
-import de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
-import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
-import de.cityfeedback.beschwerdemanagement.domain.model.Fachamt;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Fachamt;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
-import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.neueBeschwerde;
-import static de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.zustaendigesFachamt;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.neueBeschwerde;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.zustaendigesFachamt;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 

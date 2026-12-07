@@ -1,4 +1,4 @@
-package de.cityfeedback;
+package de.CityFeedbackSystem;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

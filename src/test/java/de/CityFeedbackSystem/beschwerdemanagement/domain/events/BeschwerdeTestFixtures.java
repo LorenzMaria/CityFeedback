@@ -1,9 +1,9 @@
-package de.cityfeedback.beschwerdemanagement.domain.event;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.events;
 
-import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
-import de.cityfeedback.beschwerdemanagement.domain.model.Fachamt;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Fachamt;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 import java.util.Set;
 
 public final class BeschwerdeTestFixtures {

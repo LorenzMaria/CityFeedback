@@ -1,8 +1,8 @@
-package de.cityfeedback.beschwerdemanagement.domain.event;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.events;
 
-import de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

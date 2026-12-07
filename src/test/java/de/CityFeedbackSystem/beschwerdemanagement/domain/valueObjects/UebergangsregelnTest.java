@@ -1,5 +1,6 @@
-package de.cityfeedback.beschwerdemanagement.domain.valueObjects;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects;
 
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Uebergangsregeln;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,7 +1,8 @@
-package de.cityfeedback.beschwerdemanagement.domain.model;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.model;
 
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Fachamt;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
