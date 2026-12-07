@@ -1,4 +1,4 @@
-package de.cityfeedback.beschwerdemanagement.domain.valueObjects;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects;
 
 import java.util.Arrays;
 import java.util.EnumMap;

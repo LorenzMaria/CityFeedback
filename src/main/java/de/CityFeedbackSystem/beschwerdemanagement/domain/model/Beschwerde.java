@@ -1,23 +1,23 @@
-package de.cityfeedback.beschwerdemanagement.domain.model;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.model;
 
-import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.ABGELEHNT;
-import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.ANGENOMMEN;
-import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.EINGEREICHT;
-import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.ERLEDIGT;
-import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.IN_BEARBEITUNG;
-import static de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.WEITERGELEITET;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.ABGELEHNT;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.ANGENOMMEN;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.EINGEREICHT;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.ERLEDIGT;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.IN_BEARBEITUNG;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.WEITERGELEITET;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.StatusHistorie;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Uebergangsregeln;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.StatusHistorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Uebergangsregeln;
 
 public class Beschwerde {
 

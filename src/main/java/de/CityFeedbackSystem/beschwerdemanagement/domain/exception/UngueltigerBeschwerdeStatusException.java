@@ -1,4 +1,4 @@
-package de.cityfeedback.beschwerdemanagement.domain.exception;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.exception;
 
 public class UngueltigerBeschwerdeStatusException extends IllegalStateException {
 

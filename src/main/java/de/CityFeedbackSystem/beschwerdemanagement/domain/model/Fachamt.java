@@ -1,10 +1,10 @@
-package de.cityfeedback.beschwerdemanagement.domain.model;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.model;
 
 import java.util.Objects;
 import java.util.Set;
 
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.FachamtId;
-import de.cityfeedback.beschwerdemanagement.domain.valueObjects.Kategorie;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 
 // Entität: ein Fachamt wird über seine ID identifiziert, nicht über seine Attribute
 public final class Fachamt {
