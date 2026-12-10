@@ -18,14 +18,14 @@
 -	Teile einer Software die viele Bereiche gleichzeitig betreffen, aber nicht direkt zur Fachlogik einzelner Klassen oder Funktionen gehören. (zb. Logging, Exception Handling, Security/Authentifizierung, Datenbankanwendungen für ganze Use Cases, Caching, Monitoring/Metriken)
 
 
-## Join Points &
+## Join Points
 
--	der konkrete Punkt (im  Code) an dem das Aufrufereignis stattfindet bzw ein Punkt im Programmablauf den man abfangen kann zb( Methodenaufruf, Konstruktoraufruf oder Zugriff auf ein Feld)
+-	ein konkreter Punkt (während der Programmausführung im  Code) an dem das Aufrufereignis stattfindet bzw ein Punkt im Programmablauf dem zb( Methodenaufruf, Konstruktoraufruf oder Zugriff auf ein Feld) aufgerufen werden kann
 
 ## Pointcuts
 
 -	Definition der Orte an denen tatsächlich hineingewoben wird (Anwendung kann bestimmt oder eingeschränkt werden)
--	eine eEgel die beschreibt welche Join Points betroffen sind (zb alle Methoden im Paket service)
+-	definiert eine Regel bzw. einen Ausdruck, mit dem festgelegt wird, welche Join Points von einer zusätzliche Funktionalität betroffen sein sollen
 
 
 ## Advice-Typen (Bevor,After,Around)
@@ -39,6 +39,15 @@
 
 -	der technische Prozess des Hineinwebens der fachfremden Concerns (Aspekte?) in den Zielcode. Vorgenommen vom Weaver ( Programm welches die.class Datei neu verdrahtet / ändern kann)
 
+### Projektanalyse
+
+-   Cross-Cutting Concerns
+
+
+-   Wiederholende Funktionalitäten
+
+
+-   Potentielle AOP-Anwendungsfälle
 
 
 ## 4. ???
