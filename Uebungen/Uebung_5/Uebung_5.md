@@ -1,8 +1,8 @@
 # Übung 5: Architekturoptimierung
-# 1. Metriken
+
+# Aufgabe 1: Metriken
 ## Analyse ohne PlugIn
 Zunächst haben wir ohne die Verwendung zusätzlicher PlugIns eigenständig eine Analyse des Projekts durchgeführt und die Anzahl der Packages, Klassen, Methoden/Konstruktoren und Parameter untersucht. [Siehe main](Tabellen/Tabellen.md#main). [Siehe  test](Tabellen/Tabellen.md#test).
-
 
 Bei der Untersuchung der Methodenanzahl und Parameteranzahl konnten keine auffälligen Methoden festgestellt werden. Die Methoden besitzen überwiegend wenige Parameter und sind übersichtlich aufgebaut. Bei der Betrachtung der Code-Struktur konnten keine besonders komplexen oder stark verschachtelten Methoden identifiziert werden.
 
@@ -27,7 +27,6 @@ Diese Methoden sind nicht problematisch. Nach genauer Betrachtung der Methoden, 
 Die durchschnittlichen Werte sind insgesamt sehr niedrig und deuten auf übersichtliche Methoden mit wenigen Verzweigungen und einer geringen strukturellen Komplexität hin.
 Die zwei Record-Klassen „Fachamt“ und „StatusHistorie“ wurden bei der Metriktabelle nicht erfasst, wodurch die jeweiligen automatisch generierten Konstruktoren nicht berücksichtigt werden. 
 
-
 ### [Klassen-Metrik](Tabellen/Tabellen.md#klassen-metrik)
 
 Die Tabelle zeigt die Komplexität der einzelnen Klassen.
@@ -50,7 +49,6 @@ BeschwerdeAbschliessenTest: WMC:2
 
 Die enum-Klassen „BeschwerdeStatus“ und „Kategorie“ sowie die beiden record-Klassen „Fachamt“ und „StatusHistorie“ wurden in dieser Tabelle nicht berücksichtigt und zeigen den Wert „0“.
 
-
 ### [Packages-Metrik](Tabellen/Tabellen.md#packages-metrik)
 
 Diese Tabelle zeigt die durchschnittliche und gesamte zyklomatische Komplexität der einzelnen Packages. 
@@ -69,10 +67,9 @@ Diese Packages weisen eine höhere zyklomatische Komplexität, welches auf mehre
 
 Auswertung von Package „valueObject“ in „test“:
 
-| package  |	v(G)avg | v(G)tot |
+| package  |    v(G)avg | v(G)tot |
 |---|---|---|
-| de.cityfeedback.beschwerdemanagement.domain.valueObjects	| 1.0	| 2.0 |
-
+| de.cityfeedback.beschwerdemanagement.domain.valueObjects  | 1.0   | 2.0 |
 
 Der Testcode weist eine geringere Gesamtkomplexität auf. Die Testmethoden sind einfach aufgebaut und enthalten wenige Verzweigungen.
 Für die Anwendungslogik ergibt sich dadurch der Wert „5“ für die v(G)tot.
@@ -84,17 +81,16 @@ Hier kann der Anwendungscode (main) mit dem Testcode (test) verglichen werden.
 
 | module | v(G)avg | v(G)tot |
 |---|---|---|
-| CityFeedback.main	| 1.16	| 22.0|
-| CityFeedback.test	| 1.0	| 17.0|
-|Total		||39.0|
-|Average	| 1.08	| 19.5|
+| CityFeedback.main | 1.16  | 22.0|
+| CityFeedback.test | 1.0   | 17.0|
+|Total      ||39.0|
+|Average    | 1.08  | 19.5|
 
 Der Anwendungscode besitzt eine etwas höhere durchschnittliche Komplexität als der Testcode und deutet auf etwas mehr Verzweigungen und verschiedene Ausführungspfade hin. Der Testcode ist etwas übersichtlicher aufgebaut als der Anwendungscode. Zudem zeigt das Ergebnis, dass der Anwendungscode den größeren Anteil an der Gesamtkomplexität des Projekts ausmacht. 
 
-
-| project	| v(G)avg | v(G)tot |
+| project   | v(G)avg | v(G)tot |
 |---|---|---|
-| project	| 1.08	| 39.0|
+| project   | 1.08  | 39.0|
 
 Der Durchschnittswert „1,08“ zeigt, dass die meisten Methoden nur einen Ausführungspfad besitzen und nur wenige zusätzliche Verzweigungen vorhanden sind. Die Kontrollstrukturen sind überwiegend einfach gebaut und es gibt keine Anzeichen auf besonders komplexe Methoden.
 
@@ -168,3 +164,145 @@ private void pruefeUebergang(BeschwerdeStatus neu) {
 Die Methode ist ebenfalls bereits gut strukturiert, daher ist eine Optimierung hier eher unnötig. 
 
 Die Klasse "Beschwerde" weist zwar einen höheren WMC-Wert auf, allerdings besitzen die einzelnen Methoden nur eine geringe Komplexität. Die maximale zyklomatische Komplexität von "2" bestätigt, dass die Methoden nur wenige Verzweigungen enthalten. Insgesamt bestätigt die LLM-Analyse die bisherigen Ergebnisse der Metrikauswertung. 
+
+
+# Aufgabe 2: Test Coverage erweitern und Code Coverage verbessern
+
+Zur Überprüfung der Testabdeckung wurde das Tool **JaCoCo** in das Gradle-Projekt eingebunden. Damit konnten die bereits vorhandenen Tests ausgewertet und Bereiche mit fehlender Testabdeckung identifiziert werden.
+
+Bei der Auswertung fiel auf, dass die Klasse `Uebergangsregeln` im Paket `beschwerdemanagement.domain.valueObjects` nur eine Branch Coverage von **75 %** aufwies. Deshalb wurde gezielt eine neue Testklasse namens `UebergangsregelnTest` erstellt.
+
+Für die Methode `istErlaubt()` wurden drei zusätzliche Tests geschrieben:
+
+1. Ein erlaubter Zustandsübergang liefert `true`.
+2. Ein nicht erlaubter Zustandsübergang liefert `false`.
+3. Ein unbekannter Ausgangszustand liefert `false`.
+
+Die Testfälle wurden mithilfe von ChatGPT als LLM-Unterstützung entwickelt, um insbesondere unterschiedliche Entscheidungswege und mögliche Edge Cases der Methode abzudecken.
+
+Anschließend wurden die Tests erneut ausgeführt und der JaCoCo-Bericht aktualisiert. Alle Tests waren erfolgreich (`BUILD SUCCESSFUL`).
+
+**Ergebnis:** Die Branch Coverage im Paket `beschwerdemanagement.domain.valueObjects` konnte von **75 % auf 100 %** verbessert werden. Damit werden nun alle Entscheidungswege der Methode `istErlaubt()` durch Tests abgedeckt.
+
+Durch diese gezielte Erweiterung konnte die Testabdeckung einer zentralen Logikkomponente verbessert und die Qualität der Anwendung zusätzlich abgesichert werden.
+
+## Nachweise
+
+- JaCoCo-Bericht vor der Erweiterung: 75 % Branch Coverage
+- JaCoCo-Bericht nach der Erweiterung: 100 % Branch Coverage
+- Erfolgreicher Testlauf mit Gradle (`BUILD SUCCESSFUL`)
+
+# Aufgabe 3: Technical Debt und Regelverletzungen mit LLM analysieren
+
+In diesem Teil ermitteln wir die technische Schuld im Code, ordnen sie nach Schweregrad ein und leiten mit einem LLM Maßnahmen zur Reduzierung ab.
+Phase 1 sammelt dazu die Ergebnisse der Tools und die Empfehlungen des LLM, Phase 2 bewertet diese kritisch, damit nur sinnvolle Maßnahmen übernommen werden.
+
+**Ziel:** Technische Schuld und Regelverletzungen erfassen, nach Schweregrad einordnen und mit LLM-Unterstützung reduzieren
+
+**Tools:** SonarQube (siehe Teil 1), SonarQube for IDE, IntelliJ Vulnerable Dependencies, Claude Code mit Opus 5.5 (Abfrage Maven Central und LLM-Bewertung)
+
+## Phase 1: Analyse mit Tools und LLM
+
+### 1.1 Ausgangslage aus Teil 1
+
+Die SonarQube-Analyse aus Teil 1 dient als Basis und wird hier nicht wiederholt.
+Ergebnis: 0 Issues in Security, Reliability und Maintainability, 0 % Duplizierung, Technical Debt nahe 0, Coverage unter 30 %.
+Mit den Standardregeln ("Sonar way") findet SonarQube also keine technische Schuld, daher verschärfen wir die Regeln.
+
+### 1.2 Erweiterte Regeln in SonarQube for IDE
+
+Zusätzlich aktiviert: S109 (Magic Numbers), S2384 (Mutable Members), S1176 (Javadoc für öffentliche API).
+S1176 prüft standardmäßig nur Packages unter `**.api.**`, daher wurde `forClasses` auf `beschwerdemanagement.**` gesetzt.
+
+![Zusätzlich aktivierte Regeln](img/u5-3-rules.png)
+![Parameter von S1176](img/u5-3-rule-param.png)
+
+### 1.3 Ergebnisse der Tools
+
+![SonarQube for IDE Report](img/u5-3-sonarcube-analysis.png)
+
+| Regel | Verletzung | Schweregrad | Anzahl | Ort |
+|---|---|---|---|---|
+| S1176 | "Document this public … by adding an explicit description" (keine Javadoc an öffentlicher API) | Mittel | 16 | `main`, 7 Dateien |
+| S5778 | "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception" | Mittel | 1 | `test` |
+| S1612 | "Replace this lambda with method reference" | Niedrig | 3 | `test` |
+| **Gesamt** | | | **20** | **10 Dateien** |
+
+Veraltete Abhängigkeiten: Sicherheitslücken meldet IntelliJ unter "Vulnerable Dependencies", die aktuellen Versionen hat Claude Code aus Maven Central abgefragt.
+
+![IntelliJ Vulnerable Dependencies](img/u5-3-gradle-result.png)
+
+| Abhängigkeit | Version | Aktuell | Befund |
+|---|---|---|---|
+| `assertj-core` | 3.27.3 | 3.27.7 | Sicherheitslücke CVE-2026-24400 (XXE), CVSS 7.3 (hoch) |
+| Checkstyle | 10.21.0 | 14.4.0 | 4 Major-Versionen zurück |
+| JUnit Jupiter | 5.12.2 | 6.1.3 | 1 Major-Version zurück |
+
+### 1.4 Prompt an das LLM
+
+![Prompt](img/u5-3-prompt-2.png)
+
+### 1.5 Antwort des LLM
+
+Vollständige Antwort: [llm-out/u5-3-antwort-2.md](llm-out/u5-3-antwort-2.md)
+
+| Fund | Schweregrad laut LLM | Übernehmen? |
+|---|---|---|
+| AssertJ-CVE | niedrig (nur Test-Scope, `isXmlEqualTo` ungenutzt) | ja |
+| JUnit 6, Checkstyle 14 | niedrig | ja, als eigene Schritte |
+| S1176 Javadoc (16x) | niedrig | teilweise, nur `Beschwerde` und `Uebergangsregeln` |
+| S5778, S1612 (4x, Tests) | niedrig | ja |
+
+**Top 3:** AssertJ patchen, Test-Issues beheben, Updates und gezielte Javadoc.
+
+**Anmerkung:** Das LLM ergänzt eine Angabe ohne Grundlage: "Scanner/CI bleiben rot", die CI enthält aber keinen Scanner.
+
+## Phase 2: Auswertung, Bewertung und Einordnung
+
+| Problem | Tool | Kategorie | Schweregrad (Tool) | Schweregrad (LLM) | Bewertung |
+|---|---|---|---|---|---|
+| AssertJ 3.27.3 (CVE-2026-24400) | IntelliJ (Vulnerable Dependencies) | Abhängigkeit / Sicherheit | hoch (CVSS 7.3) | niedrig | übernehmen, Update auf 3.27.7 |
+| JUnit 5.12.2, Checkstyle 10.21.0 | Claude Code (Abfrage Maven Central) | Abhängigkeit | – (kein Schweregrad) | niedrig | übernehmen, je ein eigener Schritt |
+| S1176 fehlende Javadoc (16x) | SonarQube for IDE | Code Smell | mittel | niedrig | teilweise, nur `Beschwerde` und `Uebergangsregeln` dokumentieren |
+| S5778 Lambda mit mehreren Aufrufen | SonarQube for IDE | Code Smell (Test) | mittel | niedrig | übernehmen |
+| S1612 Lambda statt Methodenreferenz (3x) | SonarQube for IDE | Code Smell (Test) | niedrig | niedrig | übernehmen |
+
+**Einordnung:** Kritische Schuld gibt es nicht, Duplizierung wurde nicht gefunden.
+16 von 20 Funden sind fehlende Javadoc und damit eher formale Schuld, der einzige Sicherheitsfund ist im Projekt nicht ausnutzbar.
+Das LLM hat die Tool-Schweregrade sinnvoll in den Projektkontext eingeordnet, aber auch Angaben ohne Grundlage ergänzt (siehe 1.5).
+
+Die übernommenen Maßnahmen werden in der nächsten Iteration umgesetzt und danach erneut mit SonarQube for IDE geprüft.
+
+## Reflexion
+
+Insgesamt hat sich das LLM (Claude Opus 5.5 über Claude Code) bewährt, als Sparringspartner und zum Entwerfen und Vorformulieren von Texten.
+Auch beim Erweitern der SonarQube-Regeln und beim Einordnen der technischen Schuld war es eine große Hilfe.
+An einigen Stellen hat es jedoch Aufgaben übernommen, die nicht verlangt waren, oder ungenaue Antworten geliefert.
+
+### Was hat das LLM gut gemacht?
+
+Als Sparringspartner hat es geholfen, das Vorgehen zu durchdenken und Ideen schnell gegenzuprüfen.
+Beim Entwerfen und Vorformulieren der Texte hat es viel Zeit gespart.
+Beim Erweitern der SonarQube-Regeln und beim Finden und Einordnen der technischen Schuld war es ebenfalls hilfreich.
+
+### Wo waren Grenzen und Fehler?
+
+Im ersten Prompt stand statt des Codes nur ein Platzhalter.
+Das LLM hat daraufhin selbstständig das Repo gelesen und 17 eigene Funde geliefert, die mit den Tool-Ergebnissen nichts zu tun hatten ([llm-out/u5-3-antwort-1.md](llm-out/u5-3-antwort-1.md)).
+Diese Antwort wurde verworfen und der Prompt auf die Bewertung der Tool-Funde eingegrenzt.
+Auch in der zweiten Antwort ergänzt es Behauptungen ohne Grundlage ("Scanner/CI bleiben rot"), obwohl die CI keinen Scanner enthält.
+Versionsangaben sind unscharf: Es empfiehlt `junit-bom:6.0.x`, aktuell ist aber 6.1.3.
+Jede Aussage zur Ausnutzbarkeit oder zum Projektkontext muss daher selbst am Code geprüft werden.
+
+### Mehrwert für den Prozess
+
+Die Tools liefern vollständige, reproduzierbare Funde, bewerten sie aber nach festen Regeln, unabhängig davon, wie der Code im Projekt genutzt wird.
+Das LLM ergänzt genau diesen Teil: Einordnung, Priorisierung nach Nutzen und Aufwand und konkrete Umsetzungsvorschläge.
+Die Qualität der Antwort hängt dabei direkt davon ab, wie eng der Prompt gefasst ist und welche Tool-Funde er enthält.
+Die Kombination spart Zeit bei der Bewertung, die Gesamteinordnung und Bewertung muss jedoch manuell erfolgen.
+
+# Aufgabe 4: Frontend-Entwicklung und Erweiterung der Anwendung
+
+Im Rahmen der Frontend-Entwicklung wurde eine einfache Weboberfläche mit React erstellt, um die zentralen Funktionen des Systems benutzerfreundlich zugänglich zu machen. Die Anwendung umfasst eine Login-Seite zur Benutzeranmeldung sowie eine weitere Seite, auf der angemeldete Benutzer die Möglichkeit haben, Beschwerden einzureichen oder eigene Vorschläge zu erfassen. Ziel der Umsetzung ist es, eine intuitive und übersichtliche Benutzeroberfläche bereitzustellen, die eine einfache Interaktion mit den wesentlichen Backend-Funktionalitäten ermöglicht.
+
+# Aufgabe 5: Reflexion zum Einsatz von Metriken und LLM

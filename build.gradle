@@ -1,19 +1,6 @@
 plugins {
     id 'java'
     id 'checkstyle'
-    id 'jacoco'
-    id 'org.springframework.boot' version '4.2.0'
-    id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.sonarqube' version '7.2.2.6593'
-}
-
-group = 'de.cityfeedback'
-version = '0.0.1-SNAPSHOT'
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
 }
 
 checkstyle {
@@ -25,81 +12,12 @@ repositories {
     mavenCentral()
 }
 
-def frontendDir = layout.projectDirectory.dir('frontend')
-def frontendResourcesDir = layout.buildDirectory.dir('generated/frontend')
-def frontendBuildDir = layout.buildDirectory.dir('generated/frontend/static')
-
-sourceSets {
-    main {
-        resources {
-            srcDir frontendResourcesDir
-        }
-    }
-}
-
-tasks.register('frontendNpmCi', Exec) {
-    workingDir frontendDir
-    commandLine 'npm', 'ci'
-}
-
-tasks.register('frontendBuild', Exec) {
-    dependsOn tasks.named('frontendNpmCi')
-    workingDir frontendDir
-    commandLine 'npm', 'run', 'build'
-
-    inputs.dir(frontendDir.dir('src'))
-    inputs.file(frontendDir.file('index.html'))
-    inputs.file(frontendDir.file('package.json'))
-    inputs.file(frontendDir.file('package-lock.json'))
-    inputs.file(frontendDir.file('vite.config.js'))
-    outputs.dir(frontendBuildDir)
-}
-
-tasks.named('processResources') {
-    dependsOn tasks.named('frontendBuild')
-}
-
-configurations {
-    mockitoAgent
-}
-
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-h2console'
-    runtimeOnly 'com.h2database:h2'
-
-    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testImplementation 'org.assertj:assertj-core:3.27.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    mockitoAgent('org.mockito:mockito-core') {
-        transitive = false
-    }
 }
 
 test {
     useJUnitPlatform()
-    jvmArgs += ["-javaagent:${configurations.mockitoAgent.asPath}", "-Xshare:off"]
-}
-
-jacoco {
-    toolVersion = "0.8.13"
-}
-
-jacocoTestReport {
-    dependsOn test
-
-    reports {
-        xml.required = true
-        html.required = true
-        csv.required = false
-    }
-}
-
-sonar {
-    properties {
-        property "sonar.projectKey", "CityFeedback"
-        property "sonar.projectName", "CityFeedback"
-        property "sonar.host.url", "http://localhost:9000"
-    }
 }
