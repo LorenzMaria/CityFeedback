@@ -86,20 +86,20 @@ v(G) (Cyclomatic Complexity): Anzahl unabhängiger Ausführungspfade einer Metho
 
 | method  |	CogC | ev(G) |	iv(G) |	v(G) |
 |---|---|---|---|---|
-| de.cityfeedback.beschwerdemanagement.domain.event.BearbeitungBegonnenTest.bearbeitungBeginnen() | 0.0 | 1.0 | 1.0 | 1.0 |
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAbgelehntTest.abgelehnteBeschwerdeNichtWeiterleiten() | 0.0 | 1.0| 1.0|	1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAbschliessenTest.beschwerdeAbschliessen()	| 0.0| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAbschliessenTest.beschwerdeOhneBearbeitungsbeginnNichtAbschliessen()	| 0.0	| 1.0	 | 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAnnehmenTest.beschwerdeAnnehmen()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeEinreichenTest.beschwerdeErstellen()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeprozessTest.vollstaendigenBeschwerdeprozessDurchlaufen()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.BeschwerdeTestFixtures()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.neueBeschwerde()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures.zustaendigesFachamt()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeWeiterleitenTest.bearbeitungVorWeiterleitungVerhindern()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeWeiterleitenTest.sollteBeschwerdeAnFachamtWeiterleiten()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeWeiterleitenTest.sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeWeiterleitenTest.sollteNichtAngenommeneBeschwerdeNichtWeiterleiten()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BearbeitungBegonnenTest.bearbeitungBeginnen() | 0.0 | 1.0 | 1.0 | 1.0 |
+| event.domain.BeschwerdeAbgelehntTest.abgelehnteBeschwerdeNichtWeiterleiten() | 0.0 | 1.0| 1.0|	1.0|
+| event.domain.BeschwerdeAbschliessenTest.beschwerdeAbschliessen()	| 0.0| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeAbschliessenTest.beschwerdeOhneBearbeitungsbeginnNichtAbschliessen()	| 0.0	| 1.0	 | 1.0	| 1.0|
+| event.domain.BeschwerdeAnnehmenTest.beschwerdeAnnehmen()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeEinreichenTest.beschwerdeErstellen()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeprozessTest.vollstaendigenBeschwerdeprozessDurchlaufen()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeTestFixtures.BeschwerdeTestFixtures()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeTestFixtures.neueBeschwerde()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeTestFixtures.zustaendigesFachamt()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeWeiterleitenTest.bearbeitungVorWeiterleitungVerhindern()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeWeiterleitenTest.sollteBeschwerdeAnFachamtWeiterleiten()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeWeiterleitenTest.sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten()	| 0.0	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeWeiterleitenTest.sollteNichtAngenommeneBeschwerdeNichtWeiterleiten()	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException.UngueltigerBeschwerdeStatusException(String)	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde.ablehnen()	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde.abschliessen()	| 0.0	| 1.0	| 1.0	| 1.0|
@@ -114,8 +114,8 @@ v(G) (Cyclomatic Complexity): Anzahl unabhängiger Ausführungspfade einer Metho
 | de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde.pruefeUebergang(BeschwerdeStatus)	| 1.0	| 2.0	| 1.0	| 2.0|
 | de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde.wechsleStatus(BeschwerdeStatus)	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde.weiterleiten(Fachamt)	| 1.0	| 2.0	| 2.0	| 2.0|
-| de.cityfeedback.beschwerdemanagement.domain.valueObjects.StatusAenderungTest.sollteStatushistorieAktualisieren()	| 0.0	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.valueObjects.StatusAenderungTest.sollteWiederholteStatusaenderungVerhindern()	| 0.0	| 1.0	| 1.0	| 1.0|
+| valueObjects.domain.StatusAenderungTest.sollteStatushistorieAktualisieren()	| 0.0	| 1.0	| 1.0	| 1.0|
+| valueObjects.domain.StatusAenderungTest.sollteWiederholteStatusaenderungVerhindern()	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.valueObjects.Uebergangsregeln.erlaube(S, S...)	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.valueObjects.Uebergangsregeln.fuer(Class)	| 0.0	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.valueObjects.Uebergangsregeln.istErlaubt(S, S)	| 1.0	| 1.0	| 2.0	| 2.0|
@@ -138,16 +138,16 @@ WMC (Weighted Methods per Class): Summe der Komplexitätswerte aller Methoden ei
 | de.cityfeedback.beschwerdemanagement.domain.model.Beschwerde	| 1.15 | 2.0| 15.0 | 
 | de.cityfeedback.CityFeedbackApplication	| 1.0 | 1.0	| 1.0 |
 | de.cityfeedback.CityFeedbackApplicationTest	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BearbeitungBegonnenTest	| 1.0 | 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAbgelehntTest	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAbschliessenTest	| 1.0	| 1.0	| 2.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeAnnehmenTest	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeEinreichenTest	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeTestFixtures	| 1.0	| 1.0	| 3.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeWeiterleitenTest	| 1.0	| 1.0	| 4.0|
-| de.cityfeedback.beschwerdemanagement.domain.event.BeschwerdeprozessTest	| 1.0	| 1.0	| 1.0|
+| event.domain.BearbeitungBegonnenTest	| 1.0 | 1.0	| 1.0|
+| event.domain.BeschwerdeAbgelehntTest	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeAbschliessenTest	| 1.0	| 1.0	| 2.0|
+| event.domain.BeschwerdeAnnehmenTest	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeEinreichenTest	| 1.0	| 1.0	| 1.0|
+| event.domain.BeschwerdeTestFixtures	| 1.0	| 1.0	| 3.0|
+| event.domain.BeschwerdeWeiterleitenTest	| 1.0	| 1.0	| 4.0|
+| event.domain.BeschwerdeprozessTest	| 1.0	| 1.0	| 1.0|
 | de.cityfeedback.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException	| 1.0	| 1.0	| 1.0|
-| de.cityfeedback.beschwerdemanagement.domain.valueObjects.StatusAenderungTest	| 1.0	| 1.0	| 2.0|
+| valueObjects.domain.StatusAenderungTest	| 1.0	| 1.0	| 2.0|
 | de.cityfeedback.beschwerdemanagement.domain.valueObjects.Uebergangsregeln	| 1.0	| 1.0	| 4.0|
 | de.cityfeedback.beschwerdemanagement.domain.model.Fachamt			| | | 0.0|
 | de.cityfeedback.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus			| | | 0.0|
