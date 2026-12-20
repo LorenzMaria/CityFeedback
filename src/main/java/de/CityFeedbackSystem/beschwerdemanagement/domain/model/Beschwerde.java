@@ -13,6 +13,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeEingereicht;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.events.DomainEvent;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BenutzerId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeId;
@@ -44,6 +46,8 @@ public class Beschwerde {
     private final List<StatusHistorie> statusHistorie;
     // Nur die ID, weil Fachamt eine eigene Entität ist und nicht Teil dieses Aggregats
     private FachamtId zustaendigesFachamt;
+    // Events, die seit dem letzten Speichern entstanden sind, der Service veröffentlicht sie
+    private final List<DomainEvent> domainEvents = new ArrayList<>();
 
     private Beschwerde(BenutzerId eingereichtVon, String beschreibung, Kategorie kategorie) {
         this.id = BeschwerdeId.neu();
@@ -70,7 +74,10 @@ public class Beschwerde {
         if (kategorie == null) {
             throw new IllegalArgumentException("Eine Beschwerde braucht eine Kategorie");
         }
-        return new Beschwerde(eingereichtVon, beschreibung, kategorie);
+        Beschwerde beschwerde = new Beschwerde(eingereichtVon, beschreibung, kategorie);
+        beschwerde.domainEvents.add(new BeschwerdeEingereicht(
+            beschwerde.id, beschwerde.eingereichtVon, beschwerde.kategorie, beschwerde.eingereichtAm));
+        return beschwerde;
     }
 
     public void annehmen() {
@@ -130,6 +137,15 @@ public class Beschwerde {
 
     public List<StatusHistorie> getStatusHistorie() {
         return Collections.unmodifiableList(statusHistorie);
+    }
+
+    public List<DomainEvent> getDomainEvents() {
+        return Collections.unmodifiableList(domainEvents);
+    }
+
+    // Wird nach dem Veröffentlichen aufgerufen, damit kein Event doppelt verschickt wird
+    public void clearDomainEvents() {
+        domainEvents.clear();
     }
 
     private void wechsleStatus(BeschwerdeStatus neu) {
