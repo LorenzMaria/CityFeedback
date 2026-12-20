@@ -1,7 +1,5 @@
-package de.CityFeedbackSystem.beschwerdemanagement.domain.events;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.model;
 
-import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
-import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Fachamt;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BenutzerId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;

@@ -14,8 +14,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 
-import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.neueBeschwerde;
-import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.zustaendigesFachamt;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.BeschwerdeTestFixtures.neueBeschwerde;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.BeschwerdeTestFixtures.zustaendigesFachamt;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
