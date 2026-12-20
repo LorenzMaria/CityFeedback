@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 import de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeEingereicht;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.events.DomainEvent;
@@ -35,7 +36,8 @@ public class Beschwerde {
 
     // Regel aus Übung 4: mindestens ein Zeichen, das kein Leerzeichen ist (?=.*\S),
     // und insgesamt mindestens 10 Zeichen .{10,}
-    private static final String BESCHREIBUNG_REGEL = "^(?=.*\\S).{10,}$";
+    // DOTALL, damit der Punkt auch Zeilenumbrüche erfasst und mehrzeilige Beschreibungen erlaubt sind
+    private static final Pattern BESCHREIBUNG_REGEL = Pattern.compile("^(?=.*\\S).{10,}$", Pattern.DOTALL);
 
     private final BeschwerdeId id;
     private final BenutzerId eingereichtVon;
@@ -82,7 +84,7 @@ public class Beschwerde {
         if (beschreibung == null) {
             throw new IllegalArgumentException("Eine Beschwerde braucht eine Beschreibung");
         }
-        if (!beschreibung.matches(BESCHREIBUNG_REGEL)) {
+        if (!BESCHREIBUNG_REGEL.matcher(beschreibung).matches()) {
             throw new IllegalArgumentException(
                 "Die Beschreibung muss mindestens 10 Zeichen lang sein und darf nicht nur aus Leerzeichen bestehen");
         }

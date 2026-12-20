@@ -40,4 +40,25 @@ class BeschwerdeControllerTest {
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.id").exists());
     }
+
+    @Test
+    @DisplayName("Eine Beschreibung mit Zeilenumbruch kann über POST /api/beschwerden eingereicht werden")
+    void sollteMehrzeiligeBeschreibungUeberRestEinreichen() throws Exception {
+
+        // Arrange
+        String json = """
+            {
+              "benutzerId": "11111111-1111-1111-1111-111111111111",
+              "beschreibung": "Straßenbeleuchtung defekt\\nseit drei Tagen",
+              "kategorie": "INFRASTRUKTUR"
+            }
+            """;
+
+        // Act & Assert
+        mockMvc.perform(post("/api/beschwerden")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.id").exists());
+    }
 }

@@ -75,6 +75,23 @@ public class BeschwerdeEinreichenTest {
     }
 
     @Test
+    @DisplayName("Eine Beschreibung mit Zeilenumbruch wird angenommen")
+    void sollteMehrzeiligeBeschreibungAnnehmen() {
+        String beschreibung = "Straßenbeleuchtung defekt\nseit drei Tagen";
+
+        Beschwerde beschwerde = Beschwerde.einreichen(testBenutzer(), beschreibung, Kategorie.INFRASTRUKTUR);
+
+        assertThat(beschwerde.getBeschreibung()).isEqualTo(beschreibung);
+    }
+
+    @Test
+    @DisplayName("Eine Beschreibung nur aus Leerzeichen und Zeilenumbrüchen wird abgelehnt")
+    void sollteBeschreibungNurAusLeerraumAblehnen() {
+        assertThatThrownBy(() -> Beschwerde.einreichen(testBenutzer(), "     \n     \n", Kategorie.INFRASTRUKTUR))
+            .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     @DisplayName("Eine Beschwerde ohne Beschreibung wird abgelehnt")
     void sollteFehlendeBeschreibungAblehnen() {
         assertThatThrownBy(() -> Beschwerde.einreichen(testBenutzer(), null, Kategorie.INFRASTRUKTUR))
