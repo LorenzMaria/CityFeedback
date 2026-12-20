@@ -92,6 +92,26 @@ public class BeschwerdeEinreichenTest {
     }
 
     @Test
+    @DisplayName("Eine Beschreibung mit genau 2000 Zeichen wird angenommen")
+    void sollteBeschreibungMitHoechstlaengeAnnehmen() {
+        String beschreibung = "a".repeat(Beschwerde.MAX_BESCHREIBUNG_LAENGE);
+
+        Beschwerde beschwerde = Beschwerde.einreichen(testBenutzer(), beschreibung, Kategorie.INFRASTRUKTUR);
+
+        assertThat(beschwerde.getBeschreibung()).hasSize(2000);
+    }
+
+    @Test
+    @DisplayName("Eine Beschreibung mit mehr als 2000 Zeichen wird abgelehnt")
+    void sollteZuLangeBeschreibungAblehnen() {
+        String beschreibung = "a".repeat(Beschwerde.MAX_BESCHREIBUNG_LAENGE + 1);
+
+        assertThatThrownBy(() -> Beschwerde.einreichen(testBenutzer(), beschreibung, Kategorie.INFRASTRUKTUR))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("Die Beschreibung darf höchstens 2000 Zeichen lang sein");
+    }
+
+    @Test
     @DisplayName("Eine Beschwerde ohne Beschreibung wird abgelehnt")
     void sollteFehlendeBeschreibungAblehnen() {
         assertThatThrownBy(() -> Beschwerde.einreichen(testBenutzer(), null, Kategorie.INFRASTRUKTUR))

@@ -87,6 +87,23 @@ class BeschwerdeEinreichenIntegrationTest {
         assertThat(fakeMailVersand.getGesendeteMails()).isEmpty();
     }
 
+    @Test
+    @DisplayName("Bei zu langer Beschreibung meldet die Domäne den Fehler, bevor die Datenbank etwas merkt")
+    void sollteBeiZuLangerBeschreibungNichtsSpeichernUndNichtsSenden() {
+
+        // Arrange
+        long anzahlVorher = beschwerdeJpaRepository.count();
+        String zuLang = "a".repeat(Beschwerde.MAX_BESCHREIBUNG_LAENGE + 1);
+
+        // Act & Assert
+        assertThatThrownBy(() -> beschwerdeService.beschwerdeEinreichen(testBenutzer(), zuLang, Kategorie.INFRASTRUKTUR))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("höchstens");
+
+        assertThat(beschwerdeJpaRepository.count()).isEqualTo(anzahlVorher);
+        assertThat(fakeMailVersand.getGesendeteMails()).isEmpty();
+    }
+
     // Ersetzt im Test den LogMailVersand, damit wir prüfen können, was verschickt wurde
     @TestConfiguration
     static class FakeMailVersandKonfiguration {

@@ -39,6 +39,9 @@ public class Beschwerde {
     // DOTALL, damit der Punkt auch Zeilenumbrüche erfasst und mehrzeilige Beschreibungen erlaubt sind
     private static final Pattern BESCHREIBUNG_REGEL = Pattern.compile("^(?=.*\\S).{10,}$", Pattern.DOTALL);
 
+    // Fachliche Obergrenze, die Datenbankspalte ist genauso lang
+    public static final int MAX_BESCHREIBUNG_LAENGE = 2000;
+
     private final BeschwerdeId id;
     private final BenutzerId eingereichtVon;
     private final LocalDateTime eingereichtAm;
@@ -87,6 +90,10 @@ public class Beschwerde {
         if (!BESCHREIBUNG_REGEL.matcher(beschreibung).matches()) {
             throw new IllegalArgumentException(
                 "Die Beschreibung muss mindestens 10 Zeichen lang sein und darf nicht nur aus Leerzeichen bestehen");
+        }
+        if (beschreibung.length() > MAX_BESCHREIBUNG_LAENGE) {
+            throw new IllegalArgumentException(
+                "Die Beschreibung darf höchstens " + MAX_BESCHREIBUNG_LAENGE + " Zeichen lang sein");
         }
         if (kategorie == null) {
             throw new IllegalArgumentException("Eine Beschwerde braucht eine Kategorie");

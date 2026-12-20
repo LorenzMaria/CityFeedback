@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 import jakarta.persistence.CollectionTable;
@@ -34,7 +35,7 @@ public class BeschwerdeJpaEntity {
     @Column(nullable = false)
     private LocalDateTime eingereichtAm;
 
-    @Column(nullable = false, length = 2000)
+    @Column(nullable = false, length = Beschwerde.MAX_BESCHREIBUNG_LAENGE)
     private String beschreibung;
 
     @Enumerated(EnumType.STRING)
