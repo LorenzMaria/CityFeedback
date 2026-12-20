@@ -13,6 +13,7 @@ import java.util.Set;
 
 import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.neueBeschwerde;
 import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.zustaendigesFachamt;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.testBenutzer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -69,6 +70,7 @@ void sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten() {
 
         // Arrange
         Beschwerde beschwerde = Beschwerde.einreichen(
+            testBenutzer(),
             "Straßenbeleuchtung funktioniert nicht",
             Kategorie.INFRASTRUKTUR
         );
@@ -97,6 +99,7 @@ void bearbeitungVorWeiterleitungVerhindern() {
 
         // Arrange
         Beschwerde beschwerde = Beschwerde.einreichen(
+            testBenutzer(),
             "Straßenbeleuchtung funktioniert nicht",
             Kategorie.INFRASTRUKTUR
         );

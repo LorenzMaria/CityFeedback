@@ -7,12 +7,15 @@ import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Bes
 import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.IN_BEARBEITUNG;
 import static de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus.WEITERGELEITET;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 import de.CityFeedbackSystem.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BenutzerId;
+import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
@@ -28,6 +31,13 @@ public class Beschwerde {
             .erlaube(WEITERGELEITET, IN_BEARBEITUNG)
             .erlaube(IN_BEARBEITUNG, ERLEDIGT);
 
+    // Regel aus Übung 4: mindestens ein Zeichen, das kein Leerzeichen ist (?=.*\S),
+    // und insgesamt mindestens 10 Zeichen .{10,}
+    private static final String BESCHREIBUNG_REGEL = "^(?=.*\\S).{10,}$";
+
+    private final BeschwerdeId id;
+    private final BenutzerId eingereichtVon;
+    private final LocalDateTime eingereichtAm;
     private final String beschreibung;
     private final Kategorie kategorie;
     private BeschwerdeStatus status;
@@ -35,7 +45,10 @@ public class Beschwerde {
     // Nur die ID, weil Fachamt eine eigene Entität ist und nicht Teil dieses Aggregats
     private FachamtId zustaendigesFachamt;
 
-    private Beschwerde(String beschreibung, Kategorie kategorie) {
+    private Beschwerde(BenutzerId eingereichtVon, String beschreibung, Kategorie kategorie) {
+        this.id = BeschwerdeId.neu();
+        this.eingereichtVon = eingereichtVon;
+        this.eingereichtAm = LocalDateTime.now();
         this.beschreibung = beschreibung;
         this.kategorie = kategorie;
         this.statusHistorie = new ArrayList<>();
@@ -43,8 +56,21 @@ public class Beschwerde {
         this.statusHistorie.add(new StatusHistorie(EINGEREICHT));
     }
 
-    public static Beschwerde einreichen(String beschreibung, Kategorie kategorie) {
-        return new Beschwerde(beschreibung, kategorie);
+    public static Beschwerde einreichen(BenutzerId eingereichtVon, String beschreibung, Kategorie kategorie) {
+        if (eingereichtVon == null) {
+            throw new IllegalArgumentException("Eine Beschwerde braucht eine einreichende Person");
+        }
+        if (beschreibung == null) {
+            throw new IllegalArgumentException("Eine Beschwerde braucht eine Beschreibung");
+        }
+        if (!beschreibung.matches(BESCHREIBUNG_REGEL)) {
+            throw new IllegalArgumentException(
+                "Die Beschreibung muss mindestens 10 Zeichen lang sein und darf nicht nur aus Leerzeichen bestehen");
+        }
+        if (kategorie == null) {
+            throw new IllegalArgumentException("Eine Beschwerde braucht eine Kategorie");
+        }
+        return new Beschwerde(eingereichtVon, beschreibung, kategorie);
     }
 
     public void annehmen() {
@@ -71,6 +97,18 @@ public class Beschwerde {
 
     public void abschliessen() {
         wechsleStatus(ERLEDIGT);
+    }
+
+    public BeschwerdeId getId() {
+        return id;
+    }
+
+    public BenutzerId getEingereichtVon() {
+        return eingereichtVon;
+    }
+
+    public LocalDateTime getEingereichtAm() {
+        return eingereichtAm;
     }
 
     public String getBeschreibung() {

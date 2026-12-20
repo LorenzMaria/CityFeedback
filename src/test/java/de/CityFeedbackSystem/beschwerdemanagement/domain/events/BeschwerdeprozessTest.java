@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.testBenutzer;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class BeschwerdeprozessTest {
@@ -20,6 +21,7 @@ void vollstaendigenBeschwerdeprozessDurchlaufen() {
 
     // Arrange
     Beschwerde beschwerde = Beschwerde.einreichen(
+        testBenutzer(),
         "Straßenbeleuchtung funktioniert nicht",
         Kategorie.INFRASTRUKTUR
     );
