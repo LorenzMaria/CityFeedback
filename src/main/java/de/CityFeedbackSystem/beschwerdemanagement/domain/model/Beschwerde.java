@@ -63,7 +63,7 @@ public class Beschwerde {
         this.kategorie = kategorie;
         this.statusHistorie = new ArrayList<>();
         this.status = EINGEREICHT;
-        this.statusHistorie.add(new StatusHistorie(EINGEREICHT));
+        this.statusHistorie.add(new StatusHistorie(EINGEREICHT, eingereichtAm));
     }
 
     // Konstruktor für eine schon gespeicherte Beschwerde, alle Werte kommen aus der Datenbank
@@ -182,7 +182,7 @@ public class Beschwerde {
     private void wechsleStatus(BeschwerdeStatus neu) {
         pruefeUebergang(neu);
         status = neu;
-        statusHistorie.add(new StatusHistorie(neu));
+        statusHistorie.add(new StatusHistorie(neu, LocalDateTime.now()));
     }
 
     private void pruefeUebergang(BeschwerdeStatus neu) {

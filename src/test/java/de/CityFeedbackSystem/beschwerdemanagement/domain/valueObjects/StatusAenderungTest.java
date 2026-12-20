@@ -52,4 +52,21 @@ public class StatusAenderungTest {
                         BeschwerdeStatus.ANGENOMMEN
                 );
     }
+
+    @Test
+    @DisplayName("Jeder Eintrag der Historie hat einen Zeitpunkt, der nicht rückwärts läuft")
+    void sollteZeitpunktJeStatuswechselFesthalten() {
+
+        // Arrange
+        Beschwerde beschwerde = neueBeschwerde();
+
+        // Act
+        beschwerde.annehmen();
+
+        // Assert
+        StatusHistorie eingereicht = beschwerde.getStatusHistorie().get(0);
+        StatusHistorie angenommen = beschwerde.getStatusHistorie().get(1);
+        assertThat(eingereicht.geaendertAm()).isEqualTo(beschwerde.getEingereichtAm());
+        assertThat(angenommen.geaendertAm()).isAfterOrEqualTo(eingereicht.geaendertAm());
+    }
 }

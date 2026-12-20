@@ -53,9 +53,7 @@ public class BeschwerdeJpaEntity {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "beschwerde_status_historie", joinColumns = @JoinColumn(name = "beschwerde_id"))
     @OrderColumn(name = "position")
-    @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
-    private List<BeschwerdeStatus> statusHistorie = new ArrayList<>();
+    private List<StatusHistorieEintragJpa> statusHistorie = new ArrayList<>();
 
     // JPA braucht einen leeren Konstruktor
     protected BeschwerdeJpaEntity() {
@@ -117,11 +115,11 @@ public class BeschwerdeJpaEntity {
         this.zustaendigesFachamt = zustaendigesFachamt;
     }
 
-    public List<BeschwerdeStatus> getStatusHistorie() {
+    public List<StatusHistorieEintragJpa> getStatusHistorie() {
         return statusHistorie;
     }
 
-    public void setStatusHistorie(List<BeschwerdeStatus> statusHistorie) {
+    public void setStatusHistorie(List<StatusHistorieEintragJpa> statusHistorie) {
         this.statusHistorie = statusHistorie;
     }
 }

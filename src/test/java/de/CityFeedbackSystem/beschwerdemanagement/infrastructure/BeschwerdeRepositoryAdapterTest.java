@@ -75,6 +75,10 @@ class BeschwerdeRepositoryAdapterTest {
                 BeschwerdeStatus.ANGENOMMEN,
                 BeschwerdeStatus.WEITERGELEITET
             );
+        for (int i = 0; i < beschwerde.getStatusHistorie().size(); i++) {
+            assertThat(geladen.getStatusHistorie().get(i).geaendertAm())
+                .isCloseTo(beschwerde.getStatusHistorie().get(i).geaendertAm(), within(1, ChronoUnit.MILLIS));
+        }
     }
 
     @Test

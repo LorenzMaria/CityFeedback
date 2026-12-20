@@ -10,11 +10,11 @@ import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.repositories.BeschwerdeRepository;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BenutzerId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeId;
-import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.StatusHistorie;
 import de.CityFeedbackSystem.beschwerdemanagement.infrastructure.persistence.BeschwerdeJpaEntity;
 import de.CityFeedbackSystem.beschwerdemanagement.infrastructure.persistence.BeschwerdeJpaRepository;
+import de.CityFeedbackSystem.beschwerdemanagement.infrastructure.persistence.StatusHistorieEintragJpa;
 
 // Adapter: setzt den Port BeschwerdeRepository mit Spring Data JPA um
 // und übersetzt zwischen der fachlichen Beschwerde und der Datenbank-Sicht
@@ -54,9 +54,9 @@ public class BeschwerdeRepositoryAdapter implements BeschwerdeRepository {
             entity.setZustaendigesFachamt(fachamt.get().wert());
         }
 
-        List<BeschwerdeStatus> historie = new ArrayList<>();
+        List<StatusHistorieEintragJpa> historie = new ArrayList<>();
         for (StatusHistorie eintrag : beschwerde.getStatusHistorie()) {
-            historie.add(eintrag.status());
+            historie.add(new StatusHistorieEintragJpa(eintrag.status(), eintrag.geaendertAm()));
         }
         entity.setStatusHistorie(historie);
         return entity;
@@ -69,8 +69,8 @@ public class BeschwerdeRepositoryAdapter implements BeschwerdeRepository {
         }
 
         List<StatusHistorie> historie = new ArrayList<>();
-        for (BeschwerdeStatus status : entity.getStatusHistorie()) {
-            historie.add(new StatusHistorie(status));
+        for (StatusHistorieEintragJpa eintrag : entity.getStatusHistorie()) {
+            historie.add(new StatusHistorie(eintrag.getStatus(), eintrag.getGeaendertAm()));
         }
 
         return Beschwerde.wiederherstellen(
