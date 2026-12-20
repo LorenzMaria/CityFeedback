@@ -120,6 +120,8 @@ public class Beschwerde {
 
     public void weiterleiten(Fachamt fachamt) {
         Objects.requireNonNull(fachamt, "Zum Weiterleiten wird ein Fachamt gebraucht");
+        // Status zuerst prüfen, damit ein falscher Status vor einer falschen Zuständigkeit gemeldet wird
+        // wechsleStatus prüft danach noch einmal, das ist gewollt und harmlos
         pruefeUebergang(WEITERGELEITET);
         if (!fachamt.istZustaendigFuer(kategorie)) {
             throw new IllegalArgumentException(
