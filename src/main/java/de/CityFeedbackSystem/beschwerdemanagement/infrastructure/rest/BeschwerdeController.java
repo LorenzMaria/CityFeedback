@@ -13,7 +13,8 @@ import de.CityFeedbackSystem.beschwerdemanagement.application.services.Beschwerd
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BenutzerId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeId;
 
-// HTTP-Einstieg für das Frontend, gibt die Anfrage nur an den BeschwerdeService weiter
+// Nimmt unter POST /api/beschwerden neue Beschwerden entgegen, reicht sie über den BeschwerdeService ein
+// und gibt die neue ID zurück
 @RestController
 public class BeschwerdeController {
 

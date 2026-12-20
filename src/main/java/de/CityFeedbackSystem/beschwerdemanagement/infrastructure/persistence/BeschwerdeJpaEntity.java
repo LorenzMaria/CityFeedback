@@ -20,8 +20,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 
-// Datenbank-Sicht auf eine Beschwerde, enthält keine Fachlogik
-// Die fachliche Klasse Beschwerde bleibt dadurch frei von JPA
+// Bildet eine Beschwerde auf die Tabelle beschwerde ab, eine Zeile pro Beschwerde
 @Entity
 @Table(name = "beschwerde")
 public class BeschwerdeJpaEntity {

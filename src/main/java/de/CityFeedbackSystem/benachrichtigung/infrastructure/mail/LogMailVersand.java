@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 import de.CityFeedbackSystem.benachrichtigung.domain.ports.MailVersand;
 
-// Schreibt die Mail nur ins Log, damit kein echter Mailserver nötig ist
+// Setzt MailVersand um, indem Empfänger, Betreff und Nachricht ins Log geschrieben werden
 @Component
 public class LogMailVersand implements MailVersand {
 

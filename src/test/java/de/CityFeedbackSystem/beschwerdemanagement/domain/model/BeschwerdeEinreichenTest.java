@@ -43,7 +43,7 @@ public class BeschwerdeEinreichenTest {
         assertThat(erste.getId()).isNotEqualTo(zweite.getId());
     }
 
-    // Negativtests: die Regex-Regel aus Übung 4 wird jetzt in der Domäne geprüft
+    // Negativtests für die Regel zur Beschreibung aus Übung 4
 
     @Test
     @DisplayName("Eine leere Beschreibung wird abgelehnt")

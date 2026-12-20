@@ -12,7 +12,8 @@ import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-// Unit-Test: das Aggregat erzeugt das Event selbst, deshalb reicht JUnit ohne Spring
+// Prüft, dass eine eingereichte Beschwerde das Event BeschwerdeEingereicht mit ihren Daten erzeugt
+// und wie die Event-Liste geleert und geschützt wird
 class BeschwerdeEingereichtTest {
 
     @Test

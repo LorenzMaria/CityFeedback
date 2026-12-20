@@ -19,8 +19,7 @@ public class EingangsbestaetigungListener {
         this.mailVersand = mailVersand;
     }
 
-    // TransactionalEventListener läuft erst, wenn die Beschwerde wirklich gespeichert ist,
-    // scheitert das Speichern, wird auch keine Bestätigung verschickt
+    // Wird erst nach dem Commit der Transaktion aufgerufen, in der die Beschwerde gespeichert wurde
     @TransactionalEventListener
     public void beiBeschwerdeEingereicht(BeschwerdeEingereicht event) {
         UUID empfaengerId = event.eingereichtVon().wert();

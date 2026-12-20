@@ -11,8 +11,8 @@ import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BenutzerId
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
 
-// Anwendungsfälle rund um Beschwerden, enthält selbst keine Fachregeln,
-// sondern koordiniert Aggregat, Repository und Veröffentlichung der Events
+// Anwendungsfälle rund um Beschwerden: erzeugt das Aggregat, speichert es über das Repository
+// und veröffentlicht danach seine Events
 @Service
 public class BeschwerdeService {
 
@@ -26,7 +26,7 @@ public class BeschwerdeService {
 
     @Transactional
     public BeschwerdeId beschwerdeEinreichen(BenutzerId benutzerId, String beschreibung, Kategorie kategorie) {
-        // Die Prüfung der Eingaben passiert im Aggregat, bei Fehlern wird hier nichts gespeichert
+        // Das Aggregat prüft die Eingaben und wirft bei ungültigen Werten eine Exception
         Beschwerde beschwerde = Beschwerde.einreichen(benutzerId, beschreibung, kategorie);
 
         // Entscheidung aus Übung 4: erst speichern, dann die Events veröffentlichen

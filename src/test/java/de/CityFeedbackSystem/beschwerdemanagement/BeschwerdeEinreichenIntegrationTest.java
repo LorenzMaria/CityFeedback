@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 // Integrationstest für den ganzen Weg: Service, Datenbank, Event und Eingangsbestätigung
-// Bewusst ohne @Transactional, sonst würde nie committet und der Listener nie aufgerufen
+// Jeder Test committet seine Transaktion, erst danach ruft Spring den EingangsbestaetigungListener auf
 @SpringBootTest
 class BeschwerdeEinreichenIntegrationTest {
 
@@ -118,7 +118,7 @@ class BeschwerdeEinreichenIntegrationTest {
     record GesendeteMail(UUID empfaengerId, String betreff, String nachricht) {
     }
 
-    // Merkt sich alle Mails in einer Liste, statt sie zu verschicken
+    // Merkt sich alle Mails in einer Liste, die der Test danach auswertet
     static class FakeMailVersand implements MailVersand {
 
         private final List<GesendeteMail> gesendeteMails = new ArrayList<>();

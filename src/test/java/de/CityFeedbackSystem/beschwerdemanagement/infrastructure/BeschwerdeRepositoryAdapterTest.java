@@ -46,7 +46,7 @@ class BeschwerdeRepositoryAdapterTest {
         assertThat(ergebnis.getKategorie()).isEqualTo(beschwerde.getKategorie());
         assertThat(ergebnis.getStatus()).isEqualTo(BeschwerdeStatus.EINGEREICHT);
         assertThat(ergebnis.getZustaendigesFachamt()).isEmpty();
-        // Die Datenbank speichert die Zeit nicht beliebig genau, deshalb nur auf die Millisekunde genau vergleichen
+        // Vergleicht die Zeit auf die Millisekunde genau, so genau speichert die Datenbank sie
         assertThat(ergebnis.getEingereichtAm()).isCloseTo(beschwerde.getEingereichtAm(), within(1, ChronoUnit.MILLIS));
     }
 

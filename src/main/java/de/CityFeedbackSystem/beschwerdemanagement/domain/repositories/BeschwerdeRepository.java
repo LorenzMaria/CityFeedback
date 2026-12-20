@@ -5,7 +5,7 @@ import java.util.Optional;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeId;
 
-// Port: beschreibt nur, was die Domäne braucht, wie gespeichert wird, entscheidet die Infrastruktur
+// Port zum Speichern und Laden von Beschwerden, umgesetzt vom BeschwerdeRepositoryAdapter
 public interface BeschwerdeRepository {
 
     void speichern(Beschwerde beschwerde);

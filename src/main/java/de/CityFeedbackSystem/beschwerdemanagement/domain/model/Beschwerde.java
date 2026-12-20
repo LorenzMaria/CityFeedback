@@ -40,7 +40,7 @@ public class Beschwerde {
     // DOTALL, damit der Punkt auch Zeilenumbrüche erfasst und mehrzeilige Beschreibungen erlaubt sind
     private static final Pattern BESCHREIBUNG_REGEL = Pattern.compile("^(?=.*\\S).{10,}$", Pattern.DOTALL);
 
-    // Fachliche Obergrenze, die Datenbankspalte ist genauso lang
+    // Maximale Länge einer Beschreibung, die Datenbankspalte hat dieselbe Länge
     public static final int MAX_BESCHREIBUNG_LAENGE = 2000;
 
     private final BeschwerdeId id;
@@ -76,7 +76,7 @@ public class Beschwerde {
         this.beschreibung = beschreibung;
         this.kategorie = kategorie;
         this.status = status;
-        // Kopie, damit die übergebene Liste die Beschwerde nicht von außen verändern kann
+        // Übernimmt die Historie als eigene Kopie
         this.statusHistorie = new ArrayList<>(statusHistorie);
         this.zustaendigesFachamt = zustaendigesFachamt;
     }
@@ -99,8 +99,8 @@ public class Beschwerde {
         return beschwerde;
     }
 
-    // Nur für das Repository: baut eine gespeicherte Beschwerde wieder auf,
-    // dabei wird nichts geprüft und kein Event erzeugt, weil nichts Neues passiert ist
+    // Baut eine gespeicherte Beschwerde aus den Werten der Datenbank wieder auf,
+    // übernimmt die Werte ungeprüft und erzeugt kein Event
     public static Beschwerde wiederherstellen(BeschwerdeId id, BenutzerId eingereichtVon,
                                               LocalDateTime eingereichtAm, String beschreibung,
                                               Kategorie kategorie, BeschwerdeStatus status,
@@ -120,8 +120,8 @@ public class Beschwerde {
 
     public void weiterleiten(Fachamt fachamt) {
         Objects.requireNonNull(fachamt, "Zum Weiterleiten wird ein Fachamt gebraucht");
-        // Status zuerst prüfen, damit ein falscher Status vor einer falschen Zuständigkeit gemeldet wird
-        // wechsleStatus prüft danach noch einmal, das ist gewollt und harmlos
+        // Prüft zuerst den Status und danach die Zuständigkeit des Fachamts
+        // wechsleStatus prüft den Übergang anschließend ein zweites Mal
         pruefeUebergang(WEITERGELEITET);
         if (!fachamt.istZustaendigFuer(kategorie)) {
             throw new IllegalArgumentException(

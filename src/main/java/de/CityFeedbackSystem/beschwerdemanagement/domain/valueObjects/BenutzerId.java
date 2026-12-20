@@ -3,7 +3,7 @@ package de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects;
 import java.util.Objects;
 import java.util.UUID;
 
-// Verweis auf ein Benutzerkonto, die Beschwerde kennt nur die ID und nicht das ganze Konto
+// Verweist über eine UUID auf das Benutzerkonto, das die Beschwerde eingereicht hat
 public record BenutzerId(UUID wert) {
 
     public BenutzerId {
