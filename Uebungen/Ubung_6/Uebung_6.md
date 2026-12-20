@@ -1,8 +1,18 @@
 ## 1. Backend-Weiterentwicklung
 
+### Vorbemerkung
+
 Wir haben im Verlauf des Projekts gemerkt, dass ein eigener Message Broker für den aktuellen Stand zu viel Komplexität mitbringt.
 Entgegen der in Übung 4 erwähnten Ablehnung einer einfachen Eventverarbeitung mit Spring Boot nutzen wir deshalb nun Spring-Events.
 So können wir uns in dieser Stufe des Projekts auf die Kernthemen Domain-Logik, Repository-Anbindung, Event-Handling und Tests konzentrieren.
+
+### Umsetzung
+
+Bisher ist das Domain Event `BeschwerdeEingereicht` umgesetzt.
+Beim Einreichen prüft das Aggregat `Beschwerde` die Eingaben und erzeugt das Event.
+Der `BeschwerdeService` speichert die Beschwerde über den Port `BeschwerdeRepository` und veröffentlicht danach das Event.
+Der Kontext Benachrichtigung reagiert darauf und verschickt eine Eingangsbestätigung, sobald die Beschwerde gespeichert ist.
+Unit-Tests prüfen die Domain-Logik, Integrationstests den Weg über REST, Datenbank und Event.
 
 ## 2. Frontend-Weiterentwicklung
 
