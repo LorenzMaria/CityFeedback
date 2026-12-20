@@ -111,4 +111,19 @@ void bearbeitungVorWeiterleitungVerhindern() {
         assertThat(beschwerde.getStatus())
             .isEqualTo(BeschwerdeStatus.ANGENOMMEN);
     }
+
+    @Test
+    @DisplayName("Eine Beschwerde kann nicht ohne Fachamt weitergeleitet werden")
+    void sollteWeiterleitenOhneFachamtAblehnen() {
+
+        // Arrange
+        Beschwerde beschwerde = neueBeschwerde();
+        beschwerde.annehmen();
+
+        // Act & Assert
+        assertThatThrownBy(() -> beschwerde.weiterleiten(null))
+            .isInstanceOf(NullPointerException.class);
+
+        assertThat(beschwerde.getStatus()).isEqualTo(BeschwerdeStatus.ANGENOMMEN);
+    }
 }

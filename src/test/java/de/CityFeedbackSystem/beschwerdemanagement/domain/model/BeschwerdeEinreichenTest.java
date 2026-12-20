@@ -115,20 +115,20 @@ public class BeschwerdeEinreichenTest {
     @DisplayName("Eine Beschwerde ohne Beschreibung wird abgelehnt")
     void sollteFehlendeBeschreibungAblehnen() {
         assertThatThrownBy(() -> Beschwerde.einreichen(testBenutzer(), null, Kategorie.INFRASTRUKTUR))
-            .isInstanceOf(IllegalArgumentException.class);
+            .isInstanceOf(NullPointerException.class);
     }
 
     @Test
     @DisplayName("Eine Beschwerde ohne Kategorie wird abgelehnt")
     void sollteFehlendeKategorieAblehnen() {
         assertThatThrownBy(() -> Beschwerde.einreichen(testBenutzer(), "Straßenbeleuchtung funktioniert nicht", null))
-            .isInstanceOf(IllegalArgumentException.class);
+            .isInstanceOf(NullPointerException.class);
     }
 
     @Test
     @DisplayName("Eine Beschwerde ohne einreichende Person wird abgelehnt")
     void sollteFehlendeEinreichendePersonAblehnen() {
         assertThatThrownBy(() -> Beschwerde.einreichen(null, "Straßenbeleuchtung funktioniert nicht", Kategorie.INFRASTRUKTUR))
-            .isInstanceOf(IllegalArgumentException.class);
+            .isInstanceOf(NullPointerException.class);
     }
 }

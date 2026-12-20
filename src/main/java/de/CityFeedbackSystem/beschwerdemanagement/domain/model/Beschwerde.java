@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
@@ -81,12 +82,9 @@ public class Beschwerde {
     }
 
     public static Beschwerde einreichen(BenutzerId eingereichtVon, String beschreibung, Kategorie kategorie) {
-        if (eingereichtVon == null) {
-            throw new IllegalArgumentException("Eine Beschwerde braucht eine einreichende Person");
-        }
-        if (beschreibung == null) {
-            throw new IllegalArgumentException("Eine Beschwerde braucht eine Beschreibung");
-        }
+        Objects.requireNonNull(eingereichtVon, "Eine Beschwerde braucht eine einreichende Person");
+        Objects.requireNonNull(beschreibung, "Eine Beschwerde braucht eine Beschreibung");
+        Objects.requireNonNull(kategorie, "Eine Beschwerde braucht eine Kategorie");
         if (!BESCHREIBUNG_REGEL.matcher(beschreibung).matches()) {
             throw new IllegalArgumentException(
                 "Die Beschreibung muss mindestens 10 Zeichen lang sein und darf nicht nur aus Leerzeichen bestehen");
@@ -94,9 +92,6 @@ public class Beschwerde {
         if (beschreibung.length() > MAX_BESCHREIBUNG_LAENGE) {
             throw new IllegalArgumentException(
                 "Die Beschreibung darf höchstens " + MAX_BESCHREIBUNG_LAENGE + " Zeichen lang sein");
-        }
-        if (kategorie == null) {
-            throw new IllegalArgumentException("Eine Beschwerde braucht eine Kategorie");
         }
         Beschwerde beschwerde = new Beschwerde(eingereichtVon, beschreibung, kategorie);
         beschwerde.domainEvents.add(new BeschwerdeEingereicht(
@@ -124,6 +119,7 @@ public class Beschwerde {
     }
 
     public void weiterleiten(Fachamt fachamt) {
+        Objects.requireNonNull(fachamt, "Zum Weiterleiten wird ein Fachamt gebraucht");
         pruefeUebergang(WEITERGELEITET);
         if (!fachamt.istZustaendigFuer(kategorie)) {
             throw new IllegalArgumentException(
