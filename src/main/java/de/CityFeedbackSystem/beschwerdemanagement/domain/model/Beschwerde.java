@@ -60,6 +60,21 @@ public class Beschwerde {
         this.statusHistorie.add(new StatusHistorie(EINGEREICHT));
     }
 
+    // Konstruktor für eine schon gespeicherte Beschwerde, alle Werte kommen aus der Datenbank
+    private Beschwerde(BeschwerdeId id, BenutzerId eingereichtVon, LocalDateTime eingereichtAm,
+                       String beschreibung, Kategorie kategorie, BeschwerdeStatus status,
+                       List<StatusHistorie> statusHistorie, FachamtId zustaendigesFachamt) {
+        this.id = id;
+        this.eingereichtVon = eingereichtVon;
+        this.eingereichtAm = eingereichtAm;
+        this.beschreibung = beschreibung;
+        this.kategorie = kategorie;
+        this.status = status;
+        // Kopie, damit die übergebene Liste die Beschwerde nicht von außen verändern kann
+        this.statusHistorie = new ArrayList<>(statusHistorie);
+        this.zustaendigesFachamt = zustaendigesFachamt;
+    }
+
     public static Beschwerde einreichen(BenutzerId eingereichtVon, String beschreibung, Kategorie kategorie) {
         if (eingereichtVon == null) {
             throw new IllegalArgumentException("Eine Beschwerde braucht eine einreichende Person");
@@ -78,6 +93,17 @@ public class Beschwerde {
         beschwerde.domainEvents.add(new BeschwerdeEingereicht(
             beschwerde.id, beschwerde.eingereichtVon, beschwerde.kategorie, beschwerde.eingereichtAm));
         return beschwerde;
+    }
+
+    // Nur für das Repository: baut eine gespeicherte Beschwerde wieder auf,
+    // dabei wird nichts geprüft und kein Event erzeugt, weil nichts Neues passiert ist
+    public static Beschwerde wiederherstellen(BeschwerdeId id, BenutzerId eingereichtVon,
+                                              LocalDateTime eingereichtAm, String beschreibung,
+                                              Kategorie kategorie, BeschwerdeStatus status,
+                                              List<StatusHistorie> statusHistorie,
+                                              FachamtId zustaendigesFachamt) {
+        return new Beschwerde(id, eingereichtVon, eingereichtAm, beschreibung, kategorie, status,
+            statusHistorie, zustaendigesFachamt);
     }
 
     public void annehmen() {
