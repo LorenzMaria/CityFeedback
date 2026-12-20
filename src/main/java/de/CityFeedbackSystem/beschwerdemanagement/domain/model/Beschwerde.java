@@ -125,7 +125,7 @@ public class Beschwerde {
         pruefeUebergang(WEITERGELEITET);
         if (!fachamt.istZustaendigFuer(kategorie)) {
             throw new IllegalArgumentException(
-                "Fachamt " + fachamt.getName() + " ist nicht zustaendig fuer Kategorie " + kategorie);
+                "Fachamt " + fachamt.getName() + " ist nicht zuständig für Kategorie " + kategorie);
         }
         wechsleStatus(WEITERGELEITET);
         zustaendigesFachamt = fachamt.getId();
@@ -190,7 +190,7 @@ public class Beschwerde {
     private void pruefeUebergang(BeschwerdeStatus neu) {
         if (!REGELN.istErlaubt(status, neu)) {
             throw new UngueltigerBeschwerdeStatusException(
-                "Uebergang nach " + neu + " ist aus Status " + status + " nicht erlaubt");
+                "Übergang nach " + neu + " ist aus Status " + status + " nicht erlaubt");
         }
     }
 }
