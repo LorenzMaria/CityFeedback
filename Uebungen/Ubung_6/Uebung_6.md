@@ -1,5 +1,19 @@
 ## 1. Backend-Weiterentwicklung
 
+### Vorbemerkung
+
+Wir haben im Verlauf des Projekts gemerkt, dass ein eigener Message Broker für den aktuellen Stand zu viel Komplexität mitbringt.
+Entgegen der in Übung 4 erwähnten Ablehnung einer einfachen Eventverarbeitung mit Spring Boot nutzen wir deshalb nun Spring-Events.
+So können wir uns in dieser Stufe des Projekts auf die Kernthemen Domain-Logik, Repository-Anbindung, Event-Handling und Tests konzentrieren.
+
+### Umsetzung
+
+Bisher ist das Domain Event `BeschwerdeEingereicht` umgesetzt.
+Beim Einreichen prüft das Aggregat `Beschwerde` die Eingaben und erzeugt das Event.
+Der `BeschwerdeService` speichert die Beschwerde über den Port `BeschwerdeRepository` und veröffentlicht danach das Event.
+Der Kontext Benachrichtigung reagiert darauf und verschickt eine Eingangsbestätigung, sobald die Beschwerde gespeichert ist.
+Unit-Tests prüfen die Domain-Logik, Integrationstests den Weg über REST, Datenbank und Event.
+
 ## 2. Frontend-Weiterentwicklung
 
 ## 3. Aspect Oriented Programming(AOP)
@@ -69,10 +83,92 @@ Das Transaktionsmanagement ist bereits deklarativ umgesetzt. Für die Zukunft bi
 
 - REST-Fehlerbehandlung: Lässt sich zentral über @RestControllerAdvice realisieren.
 
-## AOP- Integration
+## AOP-Integration
 
-Der AOP-Aspect misst die Laufzeit von BeschwerdeService.beschwerdeEinreichen() und protokolliert Erfolg oder Fehler, ohne die fachliche Logik zu verändern.
+### Umsetzung
 
-## 4. ???
+Für die konkrete AOP-Integration wurde ein Performance-Monitoring-Aspekt um den Anwendungsschicht-Use-Case `BeschwerdeService.beschwerdeEinreichen()` ergänzt.
 
-## 5. LLM-Einsatz für AOP
+Die AOP-Unterstützung wird über folgende Gradle-Abhängigkeit aktiviert:
+
+```gradle
+implementation 'org.springframework.boot:spring-boot-starter-aspectj'
+```
+
+Die Klasse `BeschwerdeEinreichenPerformanceAspect` liegt unter
+
+```text
+src/main/java/de/CityFeedbackSystem/beschwerdemanagement/infrastructure/aspect/
+```
+
+Sie ist mit `@Aspect` und `@Component` als Spring-Bean und AOP-Aspekt deklariert. Der Punkt, an dem zusätzliche Funktionalität eingesetzt wird, ist der Methodenaufruf:
+
+```java
+@Around("execution(* de.CityFeedbackSystem.beschwerdemanagement.application.services." +
+        "BeschwerdeService.beschwerdeEinreichen(..))")
+```
+
+Dieser Pointcut ist absichtlich eng gefasst. Er erfasst ausschließlich `beschwerdeEinreichen(...)` und nicht alle Services, Controller oder Domänenmethoden.
+
+### Around Advice
+
+Der Around Advice misst die Laufzeit mit `System.nanoTime()` und ruft die Zielmethode über `ProceedingJoinPoint.proceed()` auf:
+
+- Bei Erfolg wird die Methodensignatur mit der Laufzeit protokolliert.
+- Bei einer Exception wird zusätzlich die Exception-Klasse protokolliert.
+- Das ursprüngliche Ergebnis wird unverändert zurückgegeben.
+- Eine entstandene Exception wird unverändert weitergeworfen.
+
+Das AOP-Beispiel wird in <code>BeschwerdeEinreichenPerformanceAspect.java</code> umgesetzt:
+
+```java
+try {
+    Object ergebnis = joinPoint.proceed();
+    LOG.info("{} erfolgreich in {} ms", ...);
+    return ergebnis;
+} catch (Throwable fehler) {
+    LOG.warn("{} fehlgeschlagen nach {} ms: {}", ...);
+    throw fehler;
+}
+```
+
+Dadurch werden keine fachlichen Regeln geändert. Insbesondere bleiben die Beschreibungvalidierung, Statusübergänge, Zuständigkeitsprüfung und Persistenz in ihren bestehenden Domänen- und Infrastrukturklassen. Der Aspect protokolliert weder die Beschwerdebeschreibung noch die Benutzer-ID, sondern nur technische Methoden- und Laufzeitinformationen.
+
+### Ablauf
+
+```text
+REST-Controller
+  → BeschwerdeService (Spring-Bean/Proxy)
+    → Around Advice startet Laufzeitmessung
+    → ProceedingJoinPoint.proceed()
+      → Beschwerde erstellen
+      → Beschwerde speichern
+      → Domain Event veröffentlichen
+    → Erfolg oder Fehler wird protokolliert
+  → @Transactional beendet die Transaktion
+  → transaktionsgebundener Listener kann Eingangsbestätigung auslösen
+```
+
+Die gemessene Zeit umfasst den Aufruf der Methode `beschwerdeEinreichen()` einschließlich ihrer fachlichen Validierung, des Repository-Aufrufs und der Event-Veröffentlichung. Der spätere `@TransactionalEventListener` und der externe Mailversand gehören nicht automatisch zur gemessenen Service-Laufzeit.
+
+### Tests
+
+Die Klasse `BeschwerdeEinreichenPerformanceAspectTest` prüft den Around Advice unabhängig vom Spring-Kontext:
+
+- Bei einem erfolgreichen `ProceedingJoinPoint.proceed()` wird dasselbe Ergebnisobjekt zurückgegeben.
+- Bei einer Exception wird dieselbe Exceptioninstanz weitergeworfen.
+- Die Zielmethode wird genau über `proceed()` aufgerufen.
+
+Die bestehenden Integrationstests für Einreichung, Datenbank und Eingangsbestätigung bleiben unverändert. Sie prüfen weiterhin die fachlichen und technischen Folgen des Einreichungs-Use-Cases. Der Aspekt darf deren Verhalten nicht verändern.
+
+### Abgrenzung
+
+Der Implementierungsvorschlag erfüllt einen konkreten AOP-Fall, ist aber absichtlich technisch begrenzt:
+
+- Kein Logging sensibler Beschwerdetexte oder Benutzerkennungen.
+- Keine Verschiebung der Domänenvalidierung in den Aspect.
+- Keine Status- oder Zuständigkeitsentscheidungen im Aspect.
+- Keine Ersetzung von Transaktionsmanagement oder Spring Security.
+- Keine produktive Verbindung zu einem externen Mail- oder Monitoring-System.
+
+Damit ist der Performance-Aspect ein wiederverwendbares technisches Querschnittselement, während Statusübergänge und Fachinvarianten im Domänenmodell verbleiben.
