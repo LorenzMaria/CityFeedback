@@ -1,7 +1,5 @@
-package de.CityFeedbackSystem.beschwerdemanagement.domain.events;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.model;
 
-import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
-import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Fachamt;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
@@ -11,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.BeschwerdeTestFixtures.testBenutzer;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class BeschwerdeprozessTest {
@@ -20,6 +19,7 @@ void vollstaendigenBeschwerdeprozessDurchlaufen() {
 
     // Arrange
     Beschwerde beschwerde = Beschwerde.einreichen(
+        testBenutzer(),
         "Straßenbeleuchtung funktioniert nicht",
         Kategorie.INFRASTRUKTUR
     );

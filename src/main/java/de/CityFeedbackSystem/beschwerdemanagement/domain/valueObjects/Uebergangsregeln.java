@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Deklarative Tabelle erlaubter Zustandsuebergaenge fuer einen Enum-Typ.
+ * Deklarative Tabelle erlaubter Zustandsübergänge für einen Enum-Typ.
  */
 public final class Uebergangsregeln<S extends Enum<S>> {
 

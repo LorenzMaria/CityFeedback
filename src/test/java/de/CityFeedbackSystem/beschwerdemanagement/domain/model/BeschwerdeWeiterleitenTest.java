@@ -1,8 +1,6 @@
-package de.CityFeedbackSystem.beschwerdemanagement.domain.events;
+package de.CityFeedbackSystem.beschwerdemanagement.domain.model;
 
 import de.CityFeedbackSystem.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
-import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
-import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Fachamt;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.BeschwerdeStatus;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.FachamtId;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.valueObjects.Kategorie;
@@ -11,8 +9,9 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
-import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.neueBeschwerde;
-import static de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeTestFixtures.zustaendigesFachamt;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.BeschwerdeTestFixtures.neueBeschwerde;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.BeschwerdeTestFixtures.zustaendigesFachamt;
+import static de.CityFeedbackSystem.beschwerdemanagement.domain.model.BeschwerdeTestFixtures.testBenutzer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -69,6 +68,7 @@ void sollteBeschwerdeNurAnZustaendigesFachamtWeiterleiten() {
 
         // Arrange
         Beschwerde beschwerde = Beschwerde.einreichen(
+            testBenutzer(),
             "Straßenbeleuchtung funktioniert nicht",
             Kategorie.INFRASTRUKTUR
         );
@@ -97,6 +97,7 @@ void bearbeitungVorWeiterleitungVerhindern() {
 
         // Arrange
         Beschwerde beschwerde = Beschwerde.einreichen(
+            testBenutzer(),
             "Straßenbeleuchtung funktioniert nicht",
             Kategorie.INFRASTRUKTUR
         );
@@ -109,5 +110,20 @@ void bearbeitungVorWeiterleitungVerhindern() {
 
         assertThat(beschwerde.getStatus())
             .isEqualTo(BeschwerdeStatus.ANGENOMMEN);
+    }
+
+    @Test
+    @DisplayName("Eine Beschwerde kann nicht ohne Fachamt weitergeleitet werden")
+    void sollteWeiterleitenOhneFachamtAblehnen() {
+
+        // Arrange
+        Beschwerde beschwerde = neueBeschwerde();
+        beschwerde.annehmen();
+
+        // Act & Assert
+        assertThatThrownBy(() -> beschwerde.weiterleiten(null))
+            .isInstanceOf(NullPointerException.class);
+
+        assertThat(beschwerde.getStatus()).isEqualTo(BeschwerdeStatus.ANGENOMMEN);
     }
 }
