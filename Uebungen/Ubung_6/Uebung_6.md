@@ -134,22 +134,6 @@ try {
 
 Dadurch werden keine fachlichen Regeln geändert. Insbesondere bleiben die Beschreibungvalidierung, Statusübergänge, Zuständigkeitsprüfung und Persistenz in ihren bestehenden Domänen- und Infrastrukturklassen. Der Aspect protokolliert weder die Beschwerdebeschreibung noch die Benutzer-ID, sondern nur technische Methoden- und Laufzeitinformationen.
 
-### Ablauf
-
-```text
-REST-Controller
-  → BeschwerdeService (Spring-Bean/Proxy)
-    → Around Advice startet Laufzeitmessung
-    → ProceedingJoinPoint.proceed()
-      → Beschwerde erstellen
-      → Beschwerde speichern
-      → Domain Event veröffentlichen
-    → Erfolg oder Fehler wird protokolliert
-  → @Transactional beendet die Transaktion
-  → transaktionsgebundener Listener kann Eingangsbestätigung auslösen
-```
-
-Die gemessene Zeit umfasst den Aufruf der Methode `beschwerdeEinreichen()` einschließlich ihrer fachlichen Validierung, des Repository-Aufrufs und der Event-Veröffentlichung. Der spätere `@TransactionalEventListener` und der externe Mailversand gehören nicht automatisch zur gemessenen Service-Laufzeit.
 
 ### Tests
 
@@ -172,3 +156,7 @@ Der Implementierungsvorschlag erfüllt einen konkreten AOP-Fall, ist aber absich
 - Keine produktive Verbindung zu einem externen Mail- oder Monitoring-System.
 
 Damit ist der Performance-Aspect ein wiederverwendbares technisches Querschnittselement, während Statusübergänge und Fachinvarianten im Domänenmodell verbleiben.
+
+## 4. ???
+
+## 5. LLM-Einsatz für AOP
