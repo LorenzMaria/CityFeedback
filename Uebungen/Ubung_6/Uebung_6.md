@@ -19,50 +19,139 @@ Unit-Tests prüfen die Domain-Logik, Integrationstests den Weg über REST, Daten
 ## 3. Aspect Oriented Programming(AOP)
 
 
-### AOP = Aspektorientierte Programmierung
+## AOP = Aspektorientierte Programmierung
 
 -	Querschnitssfunktionen aus dem normalen Code auslagern und zentral kapseln
 -	statt in jeder Methode Logging, Security-Checks oder Transaktionen einzubauen werdenn Aspekte definiert die automatisch dazwischen funken wenn bestimmte  Methoden aufgerufen werden
 
 
-### Kernkonzepte
+## Kernkonzepte
 
-## Cross-Cutting-Concerns
+### Cross-Cutting-Concerns
 
 -	Teile einer Software die viele Bereiche gleichzeitig betreffen, aber nicht direkt zur Fachlogik einzelner Klassen oder Funktionen gehören. (zb. Logging, Exception Handling, Security/Authentifizierung, Datenbankanwendungen für ganze Use Cases, Caching, Monitoring/Metriken)
 
 
-## Join Points
+### Join Points
 
 -	ein konkreter Punkt (während der Programmausführung im  Code) an dem das Aufrufereignis stattfindet bzw ein Punkt im Programmablauf dem zb( Methodenaufruf, Konstruktoraufruf oder Zugriff auf ein Feld) aufgerufen werden kann
 
-## Pointcuts
+### Pointcuts
 
 -	Definition der Orte an denen tatsächlich hineingewoben wird (Anwendung kann bestimmt oder eingeschränkt werden)
 -	definiert eine Regel bzw. einen Ausdruck, mit dem festgelegt wird, welche Join Points von einer zusätzliche Funktionalität betroffen sein sollen
 
 
-## Advice-Typen (Bevor,After,Around)
+### Advice-Typen (Bevor,After,Around)
 
 -	der auszuführende Code, der an einem Join Point ausgeführt wird und in die Core-Level Methode eingewoben wird
 -	before = wird vor der Methode ausgeführt
 -	after = wird nach der Methode ausgeführt
 -	around = ersetzt die Methode und sie gegebenfalls selbst auf
 
-## Weaving Prozess
+### Weaving Prozess
 
 -	der technische Prozess des Hineinwebens der fachfremden Concerns (Aspekte?) in den Zielcode. Vorgenommen vom Weaver ( Programm welches die.class Datei neu verdrahtet / ändern kann)
 
-### Projektanalyse
+## Projektanalyse
 
--   Cross-Cutting Concerns
+### Cross-Cutting Concerns
+
+Das Transaktionsmanagement ist im BeschwerdeService mit @Transactional umgesetzt. Ein transaktionsgebundener Event-Listener reagiert erst nach erfolgreichem Commit. Das Logging erfolgt derzeit lokal im Mailadapter. Eine zentrale Umsetzung von Security, Metriken und REST-Fehlerbehandlung ist bislang nicht vorhanden.
+
+### Wiederholende Funktionalitäten
+
+Bei der Codeanalyse wurden folgende Wiederholungen festgestellt:
+
+- Statuswechsel: Werden bereits zentral über wechsleStatus() abgewickelt.
+
+- Statusprüfung: Bei der Weiterleitung teilweise doppelt durchgeführt.
+
+- Nullprüfungen: Wiederholen sich an unterschiedlichen Typgrenzen.
+
+- Systemzeit: Wird an zwei Stellen direkt abgefragt.
+
+Diese Wiederholungen rechtfertigen keine Auslagerung der Fachlogik in AOP. Fachliche Abläufe und Validierungen sollten weiterhin in den zuständigen Komponenten verbleiben.
+
+### Potentielle AOP-Anwendungsfälle
+
+Das Transaktionsmanagement ist bereits deklarativ umgesetzt. Für die Zukunft bieten sich folgende Möglichkeiten:
+
+- Logging und Laufzeitmetriken: Eine zentrale Protokollierung und Messung von Ausführungszeiten könnte über mehrere Application Services hinweg durch AOP erfolgen.
+
+- Autorisierung: Sollte vorzugsweise mit Spring Security umgesetzt werden.
+
+- REST-Fehlerbehandlung: Lässt sich zentral über @RestControllerAdvice realisieren.
+
+## AOP-Integration
+
+Die AOP-Unterstützung wird über folgende Gradle-Abhängigkeit aktiviert:
+
+```gradle
+implementation 'org.springframework.boot:spring-boot-starter-aspectj'
+```
+
+Die Klasse `BeschwerdeEinreichenPerformanceAspect` liegt unter
+
+```text
+src/main/java/de/CityFeedbackSystem/beschwerdemanagement/infrastructure/aspect/
+```
+
+Sie ist mit `@Aspect` und `@Component` als Spring-Bean und AOP-Aspekt deklariert. Der Punkt, an dem zusätzliche Funktionalität eingesetzt wird, ist der Methodenaufruf:
+
+```java
+@Around("execution(* de.CityFeedbackSystem.beschwerdemanagement.application.services." +
+        "BeschwerdeService.beschwerdeEinreichen(..))")
+```
+
+Dieser Pointcut ist absichtlich eng gefasst. Er erfasst ausschließlich `beschwerdeEinreichen(...)` und nicht alle Services, Controller oder Domänenmethoden.
+
+### Around Advice
+
+Der Around Advice misst die Laufzeit mit `System.nanoTime()` und ruft die Zielmethode über `ProceedingJoinPoint.proceed()` auf:
+
+- Bei Erfolg wird die Methodensignatur mit der Laufzeit protokolliert.
+- Bei einer Exception wird zusätzlich die Exception-Klasse protokolliert.
+- Das ursprüngliche Ergebnis wird unverändert zurückgegeben.
+- Eine entstandene Exception wird unverändert weitergeworfen.
+
+Das AOP-Beispiel wird in <code>BeschwerdeEinreichenPerformanceAspect.java</code> umgesetzt:
+
+```java
+try {
+    Object ergebnis = joinPoint.proceed();
+    LOG.info("{} erfolgreich in {} ms", ...);
+    return ergebnis;
+} catch (Throwable fehler) {
+    LOG.warn("{} fehlgeschlagen nach {} ms: {}", ...);
+    throw fehler;
+}
+```
+
+Dadurch werden keine fachlichen Regeln geändert. Insbesondere bleiben die Beschreibungsvalidierung, Statusübergänge, Zuständigkeitsprüfung und Persistenz in ihren bestehenden Domänen- und Infrastrukturklassen. Der Aspect protokolliert weder die Beschwerdebeschreibung noch die Benutzer-ID, sondern nur technische Methoden- und Laufzeitinformationen.
 
 
--   Wiederholende Funktionalitäten
+### Tests
 
+Die Klasse `BeschwerdeEinreichenPerformanceAspectTest` prüft den Around Advice unabhängig vom Spring-Kontext:
 
--   Potentielle AOP-Anwendungsfälle
+- Bei einem erfolgreichen `ProceedingJoinPoint.proceed()` wird dasselbe Ergebnisobjekt zurückgegeben.
+- Bei einer Exception wird dieselbe Exceptioninstanz weitergeworfen.
+- Die Zielmethode wird genau über `proceed()` aufgerufen.
 
+Die bestehenden Integrationstests für Einreichung, Datenbank und Eingangsbestätigung bleiben unverändert. Sie prüfen weiterhin die fachlichen und technischen Folgen des Einreichungs-Use-Cases. Der Aspekt darf deren Verhalten nicht verändern.
+
+### Abgrenzung
+
+Der Implementierungsvorschlag erfüllt einen konkreten AOP-Fall, ist aber absichtlich technisch begrenzt:
+
+- Kein Logging sensibler Beschwerdetexte oder Benutzerkennungen.
+- Keine Verschiebung der Domänenvalidierung in den Aspect.
+- Keine Status- oder Zuständigkeitsentscheidungen im Aspect.
+- Keine Ersetzung von Transaktionsmanagement oder Spring Security.
+- Keine produktive Verbindung zu einem externen Mail- oder Monitoring-System.
+
+Damit ist der Performance-Aspect ein wiederverwendbares technisches Querschnittselement, während Statusübergänge und Fachinvarianten im Domänenmodell verbleiben.
 
 ## 4. ???
 
