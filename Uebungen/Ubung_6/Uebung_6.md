@@ -83,7 +83,7 @@ Das Transaktionsmanagement ist bereits deklarativ umgesetzt. Für die Zukunft bi
 
 - REST-Fehlerbehandlung: Lässt sich zentral über @RestControllerAdvice realisieren.
 
-## AOP- Integration
+## AOP-Integration
 
 Die AOP-Unterstützung wird über folgende Gradle-Abhängigkeit aktiviert:
 
@@ -128,7 +128,7 @@ try {
 }
 ```
 
-Dadurch werden keine fachlichen Regeln geändert. Insbesondere bleiben die Beschreibungvalidierung, Statusübergänge, Zuständigkeitsprüfung und Persistenz in ihren bestehenden Domänen- und Infrastrukturklassen. Der Aspect protokolliert weder die Beschwerdebeschreibung noch die Benutzer-ID, sondern nur technische Methoden- und Laufzeitinformationen.
+Dadurch werden keine fachlichen Regeln geändert. Insbesondere bleiben die Beschreibungsvalidierung, Statusübergänge, Zuständigkeitsprüfung und Persistenz in ihren bestehenden Domänen- und Infrastrukturklassen. Der Aspect protokolliert weder die Beschwerdebeschreibung noch die Benutzer-ID, sondern nur technische Methoden- und Laufzeitinformationen.
 
 
 ### Tests
