@@ -1,4 +1,10 @@
 
+:root {
+  color-scheme: light;
+}
+
+/* Vite-Grundelemente */
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -136,6 +142,7 @@
   display: flex;
   flex-direction: column;
   background: #f8f7fc;
+  color: #292432;
 }
 
 .app-shell > header {
@@ -179,10 +186,10 @@
   flex-direction: column;
   gap: 20px;
   text-align: left;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid #e9e5f0;
   border-radius: 16px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 28px rgba(48, 32, 70, 0.07);
 }
 
 .app-shell > main form > div {
@@ -192,7 +199,7 @@
 }
 
 .app-shell > main label {
-  color: var(--text-h);
+  color: #292432;
   font-size: 15px;
   font-weight: 600;
 }
@@ -202,26 +209,26 @@
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
-  color: var(--text-h);
+  color: #292432;
   font: inherit;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid #ded9e8;
   border-radius: 8px;
 }
 
 .app-shell > main input:focus-visible,
 .app-shell > main button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #a435f7;
   outline-offset: 2px;
 }
 
 .app-shell > main button {
   min-height: 46px;
   margin-top: 4px;
-  color: #fff;
+  color: #ffffff;
   font: inherit;
   font-weight: 600;
-  background: var(--accent);
+  background: #a435f7;
   border: 0;
   border-radius: 8px;
   cursor: pointer;
@@ -232,30 +239,12 @@
 .app-shell > footer {
   flex: 0 0 auto;
   margin-top: auto;
-  padding: 10px 0 0;
-  border-top: 1px solid var(--border);
-  text-align: left;
-  color: var(--text);
-  font-size: 11px;
+  padding: 12px 0 0;
+  border-top: 1px solid #e9e5f0;
+  text-align: center;
+  color: #706a79;
+  font-size: 12px;
   line-height: 1.4;
-}
-
-.app-shell > footer h2 {
-  margin-bottom: 4px;
-  font-size: 14px;
-}
-
-.app-shell > footer address {
-  font-style: normal;
-}
-
-.app-shell > footer a {
-  color: inherit;
-}
-
-.app-shell > footer p + p,
-.app-shell > footer address + p {
-  margin-top: 4px;
 }
 
 /* Beschwerde- und Vorschlagsseiten */
@@ -282,18 +271,18 @@
 
 .complaint-page-heading p,
 .complaint-card-intro {
-  color: var(--text);
+  color: #706a79;
   font-size: 15px;
 }
 
 .app-shell .logout-button {
   flex: 0 0 auto;
   padding: 8px 14px;
-  color: var(--text-h);
+  color: #292432;
   font: inherit;
   font-size: 14px;
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid #ded9e8;
   border-radius: 10px;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -319,8 +308,8 @@
   align-self: center;
   gap: 8px;
   padding: 5px;
-  background: var(--social-bg);
-  border: 1px solid var(--border);
+  background: #f2eff7;
+  border: 1px solid #e9e5f0;
   border-radius: 12px;
   box-shadow: 0 3px 12px rgba(48, 32, 70, 0.04);
 }
@@ -329,24 +318,24 @@
   padding: 10px 16px;
   min-height: 0;
   margin-top: 0;
-  color: var(--text-h);
+  color: #292432;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  background: var(--border);
+  background: #e9e5f0;
   border: 0;
   border-radius: 8px;
   cursor: pointer;
 }
 
 .app-shell > .complaint-page .submission-tab.active {
-  color: #fff;
-  background: var(--accent);
-  box-shadow: var(--shadow);
+  color: #ffffff;
+  background: #a435f7;
+  box-shadow: 0 4px 12px rgba(48, 32, 70, 0.12);
 }
 
 .submission-tab:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #a435f7;
   outline-offset: 2px;
 }
 
@@ -435,7 +424,7 @@
   box-sizing: border-box;
   width: 100%;
   padding: 11px 12px;
-  color: var(--text-h);
+  color: #292432;
   font: inherit;
   font-size: 15px;
   background: #ffffff;
@@ -475,7 +464,7 @@
 }
 
 .complaint-field-hint {
-  color: var(--text);
+  color: #706a79;
   font-size: 13px;
 }
 
@@ -484,7 +473,7 @@
   gap: 5px;
   margin: 0;
   padding-left: 20px;
-  color: var(--text);
+  color: #706a79;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -512,6 +501,23 @@
   cursor: not-allowed;
 }
 
+/* Fehler beim Überschreiten des Zeichenlimits */
+
+.complaint-card textarea.input-error {
+  border: 2px solid #d93025;
+  background: #fff5f5;
+}
+
+.complaint-card textarea.input-error:focus {
+  border-color: #d93025;
+  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12);
+}
+
+.character-counter-error {
+  color: #d93025;
+  font-weight: 600;
+}
+
 /* Sonstige Elemente */
 
 .ticks {
@@ -529,12 +535,12 @@
 
 .ticks::before {
   left: 0;
-  border-left-color: var(--border);
+  border-left-color: #ded9e8;
 }
 
 .ticks::after {
   right: 0;
-  border-right-color: var(--border);
+  border-right-color: #ded9e8;
 }
 
 /* Responsive Darstellung */
@@ -556,7 +562,7 @@
 
   #docs {
     border-right: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #e9e5f0;
   }
 
   #next-steps ul {
@@ -629,4 +635,146 @@
   .app-shell .complaint-submit-button:hover:not(:disabled) {
     transform: none;
   }
+}
+
+/* Dark Mode */
+
+.app-shell[data-theme="dark"] {
+  color-scheme: dark;
+  background: #191622;
+  color: #f3eff8;
+}
+
+.app-shell[data-theme="dark"] > header,
+.app-shell[data-theme="dark"] > main {
+  color: #f3eff8;
+}
+
+.app-shell[data-theme="dark"] > main form {
+  background: #262231;
+  border-color: #40394d;
+}
+
+.app-shell[data-theme="dark"] > main label {
+  color: #f3eff8;
+}
+
+.app-shell[data-theme="dark"] > main input,
+.app-shell[data-theme="dark"] .complaint-card input,
+.app-shell[data-theme="dark"] .complaint-card select,
+.app-shell[data-theme="dark"] .complaint-card textarea {
+  color: #f3eff8;
+  background: #302b3d;
+  border-color: #514960;
+}
+
+.app-shell[data-theme="dark"] .complaint-card input::placeholder,
+.app-shell[data-theme="dark"] .complaint-card textarea::placeholder {
+  color: #b7adca;
+}
+
+.app-shell[data-theme="dark"] .complaint-card,
+.app-shell[data-theme="dark"] .suggestion-card {
+  color: #f3eff8;
+  background: #262231;
+  border-color: #40394d;
+}
+
+.app-shell[data-theme="dark"] .complaint-card h2,
+.app-shell[data-theme="dark"] .suggestion-card h2 {
+  color: #f3eff8;
+}
+
+.app-shell[data-theme="dark"] .complaint-page-heading p,
+.app-shell[data-theme="dark"] .complaint-card-intro,
+.app-shell[data-theme="dark"] .complaint-field-hint,
+.app-shell[data-theme="dark"] .complaint-image-list {
+  color: #c0b7ce;
+}
+
+.app-shell[data-theme="dark"] .submission-tabs {
+  background: #302b3d;
+  border-color: #40394d;
+}
+
+.app-shell[data-theme="dark"] .submission-tab {
+  color: #f3eff8;
+  background: #40394d;
+}
+
+.app-shell[data-theme="dark"] .submission-tab.active {
+  color: #ffffff;
+  background: #963be0;
+}
+
+.app-shell[data-theme="dark"] .logout-button {
+  color: #f3eff8;
+  border-color: #514960;
+}
+
+.app-shell[data-theme="dark"] .logout-button:hover {
+  background: #302b3d;
+  border-color: #806b9b;
+}
+
+.app-shell[data-theme="dark"] > footer {
+  color: #b7adca;
+  border-color: #40394d;
+}
+
+.app-shell[data-theme="dark"] .complaint-success {
+  color: #a7e7bd;
+  background: #193b2a;
+  border-color: #326b48;
+}
+
+.app-shell[data-theme="dark"] .complaint-error {
+  color: #ffbaba;
+  background: #421f27;
+  border-color: #873e4b;
+}
+
+.app-shell[data-theme="dark"] .complaint-card textarea.input-error {
+  background: #421f27;
+  border-color: #ff7777;
+}
+
+.app-shell[data-theme="dark"] .character-counter-error {
+  color: #ff9999;
+}
+
+/* Umschalter für Hell- und Dunkelmodus */
+
+.theme-switcher {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.app-shell .theme-toggle {
+  min-height: 38px;
+  margin: 0;
+  padding: 8px 14px;
+  color: #292432;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid #ded9e8;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.app-shell .theme-toggle:hover {
+  background: #f1edf8;
+}
+
+.app-shell[data-theme="dark"] .theme-toggle {
+  color: #f3eff8;
+  background: #302b3d;
+  border-color: #514960;
+}
+
+.app-shell[data-theme="dark"] .theme-toggle:hover {
+  background: #40394d;
 }

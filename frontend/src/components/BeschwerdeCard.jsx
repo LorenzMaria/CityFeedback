@@ -8,6 +8,10 @@ function BeschwerdeCard() {
     const [category, setCategory] = useState("");
     const [loading, setLoading] = useState(false);
 
+    const descriptionLength = description.trim().length;
+    const tooShort = descriptionLength < 10 && descriptionLength > 0;
+    const tooLong = description.length > 2000;
+
     async function handleSubmit(event) {
         event.preventDefault();
 
@@ -19,16 +23,16 @@ function BeschwerdeCard() {
             return;
         }
 
-        if (description.trim().length < 10) {
+        if (descriptionLength < 10) {
             setError(
                 "Bitte beschreibe dein Anliegen mit mindestens 10 Zeichen."
             );
             return;
         }
 
-        if (description.trim().length > 2000) {
+        if (tooLong) {
             setError(
-                "Deine Beschreibung darf höchstens 2000 Zeichen enthalten."
+                "Zeichenlimit überschritten: Deine Beschreibung darf höchstens 2000 Zeichen enthalten."
             );
             return;
         }
@@ -50,7 +54,7 @@ function BeschwerdeCard() {
 
             if (!response.ok) {
                 throw new Error(
-                    "Die Beschwerde konnte nicht gespeichert werden. Bitte überprüfe deine Eingaben."
+                    "Die Beschwerde konnte nicht gespeichert werden. Bitte versuche es erneut."
                 );
             }
 
@@ -63,10 +67,16 @@ function BeschwerdeCard() {
             setDescription("");
             setCategory("");
         } catch (err) {
-            setError(
-                err.message ||
-                "Es ist ein Fehler aufgetreten. Bitte versuche es erneut."
-            );
+            if (err instanceof TypeError) {
+                setError(
+                    "Unser Service ist gerade nicht erreichbar. Bitte versuche es später erneut."
+                );
+            } else {
+                setError(
+                    err.message ||
+                    "Es ist ein Fehler aufgetreten. Bitte versuche es erneut."
+                );
+            }
         } finally {
             setLoading(false);
         }
@@ -134,9 +144,11 @@ function BeschwerdeCard() {
                         name="description"
                         rows="5"
                         placeholder="Beschreibe dein Anliegen möglichst genau …"
-                        maxLength={2000}
                         required
                         value={description}
+                        aria-invalid={tooLong || tooShort}
+                        aria-describedby="description-counter description-error"
+                        className={tooLong ? "input-error" : ""}
                         onChange={(event) => {
                             setDescription(event.target.value);
                             setError("");
@@ -144,7 +156,23 @@ function BeschwerdeCard() {
                         }}
                     />
 
-                    <small>{description.length} / 2000 Zeichen</small>
+                    <small
+                        id="description-counter"
+                        className={tooLong ? "character-counter-error" : ""}
+                    >
+                        {description.length} / 2000 Zeichen
+                        {tooLong && " – Zeichenlimit überschritten!"}
+                    </small>
+
+                    {tooLong && (
+                        <p
+                            id="description-error"
+                            className="complaint-error"
+                            role="alert"
+                        >
+                            Deine Beschreibung darf höchstens 2000 Zeichen enthalten.
+                        </p>
+                    )}
                 </div>
 
                 <button
