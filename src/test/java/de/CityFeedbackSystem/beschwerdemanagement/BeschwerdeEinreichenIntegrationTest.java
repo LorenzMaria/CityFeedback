@@ -1,6 +1,7 @@
 package de.CityFeedbackSystem.beschwerdemanagement;
 
 import de.CityFeedbackSystem.benachrichtigung.domain.ports.MailVersand;
+import de.CityFeedbackSystem.beschwerdemanagement.application.commands.BeschwerdeEinreichenCommand;
 import de.CityFeedbackSystem.beschwerdemanagement.application.services.BeschwerdeService;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.repositories.BeschwerdeRepository;
@@ -53,11 +54,11 @@ class BeschwerdeEinreichenIntegrationTest {
     void sollteBeschwerdeSpeichernUndEingangsbestaetigungSenden() {
 
         // Act
-        BeschwerdeId id = beschwerdeService.beschwerdeEinreichen(
+        BeschwerdeId id = beschwerdeService.beschwerdeEinreichen(new BeschwerdeEinreichenCommand(
             testBenutzer(),
             "Straßenbeleuchtung funktioniert nicht",
             Kategorie.INFRASTRUKTUR
-        );
+        ));
 
         // Assert: Beschwerde liegt in der Datenbank
         Optional<Beschwerde> gespeichert = beschwerdeRepository.findeNachId(id);
@@ -80,7 +81,8 @@ class BeschwerdeEinreichenIntegrationTest {
         long anzahlVorher = beschwerdeJpaRepository.count();
 
         // Act & Assert
-        assertThatThrownBy(() -> beschwerdeService.beschwerdeEinreichen(testBenutzer(), "kurz", Kategorie.INFRASTRUKTUR))
+        assertThatThrownBy(() -> beschwerdeService.beschwerdeEinreichen(
+            new BeschwerdeEinreichenCommand(testBenutzer(), "kurz", Kategorie.INFRASTRUKTUR)))
             .isInstanceOf(IllegalArgumentException.class);
 
         assertThat(beschwerdeJpaRepository.count()).isEqualTo(anzahlVorher);
@@ -96,7 +98,8 @@ class BeschwerdeEinreichenIntegrationTest {
         String zuLang = "a".repeat(Beschwerde.MAX_BESCHREIBUNG_LAENGE + 1);
 
         // Act & Assert
-        assertThatThrownBy(() -> beschwerdeService.beschwerdeEinreichen(testBenutzer(), zuLang, Kategorie.INFRASTRUKTUR))
+        assertThatThrownBy(() -> beschwerdeService.beschwerdeEinreichen(
+            new BeschwerdeEinreichenCommand(testBenutzer(), zuLang, Kategorie.INFRASTRUKTUR)))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("höchstens");
 
