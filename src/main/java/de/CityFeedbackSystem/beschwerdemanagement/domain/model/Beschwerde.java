@@ -15,6 +15,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
+import de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeAngenommen;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.events.BeschwerdeEingereicht;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.events.DomainEvent;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.exception.UngueltigerBeschwerdeStatusException;
@@ -112,6 +113,9 @@ public class Beschwerde {
 
     public void annehmen() {
         wechsleStatus(ANGENOMMEN);
+        // Zeitpunkt aus dem neuen Historieneintrag, damit Event und Historie übereinstimmen
+        LocalDateTime angenommenAm = statusHistorie.get(statusHistorie.size() - 1).geaendertAm();
+        domainEvents.add(new BeschwerdeAngenommen(id, angenommenAm));
     }
 
     public void ablehnen() {
