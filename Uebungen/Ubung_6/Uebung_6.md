@@ -8,11 +8,25 @@ So können wir uns in dieser Stufe des Projekts auf die Kernthemen Domain-Logik,
 
 ### Umsetzung
 
-Bisher ist das Domain Event `BeschwerdeEingereicht` umgesetzt.
+Umgesetzt sind die Domain Events `BeschwerdeEingereicht` und `BeschwerdeAngenommen`.
+Im Event Storming aus Übung 3 folgen beide im Prozess "Beschwerde melden und bearbeiten" direkt aufeinander.
+
+#### BeschwerdeEingereicht
+
 Beim Einreichen prüft das Aggregat `Beschwerde` die Eingaben und erzeugt das Event.
 Der `BeschwerdeService` speichert die Beschwerde über den Port `BeschwerdeRepository` und veröffentlicht danach das Event.
 Der Kontext Benachrichtigung reagiert darauf und verschickt eine Eingangsbestätigung, sobald die Beschwerde gespeichert ist.
 Unit-Tests prüfen die Domain-Logik, Integrationstests den Weg über REST, Datenbank und Event.
+
+#### BeschwerdeAngenommen
+
+Die Stadtverwaltung nimmt eine eingereichte Beschwerde an.
+Der `BeschwerdeService` erhält dafür einen `BeschwerdeAnnehmenCommand` mit der ID der Beschwerde und lädt sie über den Port `BeschwerdeRepository`.
+Das Aggregat `Beschwerde` prüft, ob der Statusübergang von `EINGEREICHT` nach `ANGENOMMEN` erlaubt ist, wechselt den Status und erzeugt das Event.
+Anschließend speichert der Service die Beschwerde und veröffentlicht das Event.
+Ist der Übergang nicht erlaubt, etwa bei einer bereits angenommenen Beschwerde, wirft das Aggregat eine Exception und es entsteht kein Event.
+Unit-Tests prüfen, dass genau ein Event mit den richtigen Daten entsteht und bei einem ungültigen Übergang keins.
+Ein Listener, der auf das Event reagiert, und ein REST-Endpunkt fürs Annehmen sind noch nicht umgesetzt.
 
 ## 2. Frontend-Weiterentwicklung
 
