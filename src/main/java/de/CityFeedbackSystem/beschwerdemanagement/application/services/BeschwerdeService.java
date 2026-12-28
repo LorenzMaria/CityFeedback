@@ -4,6 +4,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import de.CityFeedbackSystem.beschwerdemanagement.application.commands.BeschwerdeAnnehmenCommand;
 import de.CityFeedbackSystem.beschwerdemanagement.application.commands.BeschwerdeEinreichenCommand;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.events.DomainEvent;
 import de.CityFeedbackSystem.beschwerdemanagement.domain.model.Beschwerde;
@@ -37,7 +38,8 @@ public class BeschwerdeService {
     }
 
     @Transactional
-    public void beschwerdeAnnehmen(BeschwerdeId id) {
+    public void beschwerdeAnnehmen(BeschwerdeAnnehmenCommand command) {
+        BeschwerdeId id = command.beschwerdeId();
         Beschwerde beschwerde = beschwerdeRepository.findeNachId(id)
             .orElseThrow(() -> new IllegalArgumentException("Keine Beschwerde mit der ID " + id.wert()));
         beschwerde.annehmen();
