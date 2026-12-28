@@ -36,6 +36,15 @@ public class BeschwerdeService {
         return beschwerde.getId();
     }
 
+    @Transactional
+    public void beschwerdeAnnehmen(BeschwerdeId id) {
+        Beschwerde beschwerde = beschwerdeRepository.findeNachId(id)
+            .orElseThrow(() -> new IllegalArgumentException("Keine Beschwerde mit der ID " + id.wert()));
+        beschwerde.annehmen();
+        beschwerdeRepository.speichern(beschwerde);
+        veroeffentlicheEvents(beschwerde);
+    }
+
     private void veroeffentlicheEvents(Beschwerde beschwerde) {
         for (DomainEvent event : beschwerde.getDomainEvents()) {
             eventPublisher.publishEvent(event);
