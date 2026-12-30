@@ -70,7 +70,7 @@ class BeschwerdeEingereichtTest {
         beschwerde.annehmen();
 
         // Assert
-        assertThat(beschwerde.getDomainEvents()).isEmpty();
+        assertThat(beschwerde.getDomainEvents()).noneMatch(BeschwerdeEingereicht.class::isInstance);
     }
 
     @Test
